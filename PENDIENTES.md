@@ -22,8 +22,8 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 - [x] **Guisos repetidos permitidos** — los guisos ya elegidos se deshabilitan en los demás selectores y se valida al enviar.
 - [x] **Opciones duplicadas en los selectores** — "Chicharrón prensado" y "Pollo en mole verde" aparecen dos veces en el 1.er y 6.º selector (~L957-961 y ~L1131-1135).
 - [x] **Reglas de guisos contradictorias** — regla definida: tantos guisos como tacos por persona (4, 5 o 6). El formulario muestra y exige exactamente ese número, y el título se actualiza.
-- [ ] **Formulario incompleto** — no pide teléfono del cliente y acepta fechas pasadas (falta `min` en el campo de fecha).
-- [ ] **Botón "Cotizar evento" mal dirigido** — lleva a `#eventos` (menú de guisos) en lugar de a los paquetes (~L68).
+- [x] **Formulario incompleto** — se agregó el teléfono del cliente (10 dígitos, validado e incluido en el mensaje) y la fecha no acepta días anteriores a hoy.
+- [x] **Botón "Cotizar evento" mal dirigido** — ahora lleva a `#paquetes` (Charolas para llevar).
 
 ## 🟠 Errores técnicos
 

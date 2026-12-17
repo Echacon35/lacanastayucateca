@@ -65,7 +65,7 @@
         <p class="hero-text">Bienvenido a los mejores tacos de canasta de Yucatán. Tenemos punto de venta, promociones y una variedad de paquetes para tus eventos más importantes.</p>
        
         <div class="hero-buttons">
-           <a href="#eventos" class="cta-button">Cotizar evento</a>
+           <a href="#paquetes" class="cta-button">Cotizar evento</a>
             <a href="https://www.google.com/maps/place/C.+100-2+142-H,+Fraccionamiento+Las+Am%C3%A9ricas+2,+97302+M%C3%A9rida,+Yucat%C3%A1n/@21.0799014,-89.6571001,19.21z/data=!4m6!3m5!1s0x8f56759b1682ebe5:0x911778db944e11e7!8m2!3d21.0797523!4d-89.6565705!16s%2Fg%2F11zcsp0zws?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D" 
    class="cta-button outline" 
    target="_blank"
@@ -913,7 +913,16 @@
                         <label>Nombre del solicitante</label>
                         <input type="text" name="nombre" required>
                     </div>
-                    
+
+                    <div class="input-group">
+                        <label>Teléfono (10 dígitos)</label>
+                        <input type="tel" name="telefono" required
+                               inputmode="tel" autocomplete="tel"
+                               placeholder="999 123 4567"
+                               pattern="[0-9\s\-\(\)]{10,16}"
+                               title="Escribe un teléfono de 10 dígitos">
+                    </div>
+
                     <div class="input-group">
                         <label>Fecha del evento</label>
                         <input type="date" name="fecha" required>
@@ -1201,6 +1210,12 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
             formularioOverlay.style.display = 'block';
         }
         
+        // No permitir fechas pasadas (se actualiza cada vez que se abre el formulario)
+        const fechaInput = document.querySelector('input[name="fecha"]');
+        if (fechaInput) {
+            fechaInput.min = fechaDeHoy();
+        }
+
         // Actualizar cantidad de personas
         const personasInput = document.querySelector('input[name="personas"]');
         if (personasInput) {
@@ -1230,6 +1245,15 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
         }
     });
 });
+
+// Fecha de hoy en formato AAAA-MM-DD según la hora local
+// (toISOString() usa UTC y en Mérida daría el día siguiente después de las 6 PM)
+function fechaDeHoy() {
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
 
 // Formatea un precio como "$1,700 MXN"
 function formatearPrecio(precio) {
@@ -1324,7 +1348,22 @@ if (solicitudEvento) {
         const tipoPaquete = this.dataset.tipoPaquete || 'Tipo de paquete no especificado';
         const formData = new FormData(this);
         const tacos = parseInt(formData.get('tacos')) || 0;
-        
+
+        // Validar teléfono: 10 dígitos (se ignoran espacios, guiones y paréntesis)
+        const telefono = (formData.get('telefono') || '').replace(/\D/g, '');
+        if (telefono.length !== 10) {
+            alert('Escribe un teléfono de 10 dígitos');
+            return;
+        }
+
+        // Validar que la fecha no sea pasada (respaldo de min en el campo de fecha;
+        // las fechas AAAA-MM-DD se pueden comparar como texto)
+        const fecha = formData.get('fecha') || '';
+        if (fecha < fechaDeHoy()) {
+            alert('La fecha del evento no puede ser anterior a hoy');
+            return;
+        }
+
         // Validar guisos - solo contar los visibles con valor
         const guisoSelects = document.querySelectorAll('.guiso-select');
         const guisosSeleccionados = Array.from(guisoSelects)
@@ -1369,6 +1408,7 @@ if (solicitudEvento) {
         const mensaje = 
             `*${tipoPaquete.toUpperCase()}*\n\n` +
             `👤 *Solicitante:* ${nombre}\n` +
+            `📞 *Teléfono:* ${telefono.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}\n` +
             `🗓 *Fecha:* ${formData.get('fecha') || ''}\n` +
             `⏰ *Hora:* ${hora}\n` +
             `📍 *Lugar:* ${formData.get('lugar') || ''}\n` +
