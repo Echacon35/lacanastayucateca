@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Canasta Yucateca</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+ 
+<nav class="main-nav">
+    <div class="nav-left">
+        <a href="javascript:void(0);" class="logo-link" aria-label="Página de inicio">
+            <img src="img/logo.avif" 
+                 alt="Logo La Canasta Yucateca" 
+                 class="logo-img"
+                 width="180"
+                 height="150">
+        </a>
+    </div>
+    
+    <div class="nav-right">
+        <ul class="nav-links">
+            <li><a href="#promociones">Promociones</a></li>
+            <li><a href="#eventos">Eventos</a></li>
+        </ul>
+        <div class="social-icons">
+    <a href="https://www.instagram.com/lacanastayucateca?utm_source=qr&igsh=bXQyaXd2NzY4ZXBx" 
+       target="_blank" 
+       rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com/people/Tacos-de-canasta-La-canasta-Yucateca/100085831440625/?rdid=UbV5nYDjOAEP7qJB&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17iVfUzuz7%2F" 
+       target="_blank" 
+       rel="noopener noreferrer">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://wa.me/529992787091?text="><i class="fab fa-whatsapp"></i></a>
+</div>
+    </div>
+    </nav>
+
+    <!-- Hero -->
+    <main class="hero-section">
+ <div class="map-background">
+    <iframe 
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-89.648914%2C21.058045%2C-89.644114%2C21.060345&layer=mapnik&marker=21.059235%2C-89.646514"
+        class="map-iframe"
+        title="Ubicación La Canasta Yucateca"
+        aria-label="Mapa interactivo de la ubicación"
+        loading="lazy">
+    </iframe>
+</div>
+
+<small>
+    <a href="https://www.openstreetmap.org/?mlat=21.059235&mlon=-89.646514#map=19/21.05924/-89.64651" target="_blank"
+       rel="noopener">
+        Ver mapa completo
+    </a>
+</small>
+    
+    <div class="hero-content">
+        <h1>La canasta yucateca</h1>
+        <p class="hero-text">Bienvenido a los mejores tacos de canasta de Yucatán tenemos punto de venta, promociones y una variedad de paquetes para tus eventos más importantes.</p>
+       
+        <div class="hero-buttons">
+           <a href="#eventos" class="cta-button">Cotizar evento</a>
+            <a href="https://www.google.com/maps/place/Calle+74+%23475,+Fraccionamiento+Las+Am%C3%A9ricas,+97302+M%C3%A9rida,+Yuc./@21.0594495,-89.646046,21z/data=!4m6!3m5!1s0x8f5675b8492a4219:0x35b6684bbef6b71f!8m2!3d21.0594433!4d-89.6459089!16s%2Fg%2F11x5n3s6k3?entry=ttu&g_ep=EgoyMDI1MDQyMy4wIKXMDSoASAFQAw%3D%3D" 
+   class="cta-button outline" 
+   target="_blank"
+   rel="noopener noreferrer">
+    Ubicación
+</a>
+        </div>
+    </div>
+</main>
+    
+ <!-- promociones -->
+<section class="promotions" id="promociones"> 
+    <div class="container">
+        <h2>Conoce nuestras promociones!</h2>
+        
+        <div class="promo-grid"> 
+            <div class="promo-content"> 
+                <div class="promo-card side-by-side"> 
+                    <div class="text-content">
+                        <h3>PROMOCIÓN PERSONAL</h3>
+                        <div class="promo-combo">
+                           <div class="combo-option" 
+                            onclick="enviarPedidoWhatsApp('4 tacos + 1 Coca-Cola', 88)">
+                               <p>4 tacos + 1 Coca-Cola</p>
+                            <span class="combo-price">$88.00</span>
+                            </div>
+
+                            <div class="combo-option" 
+                                 onclick="enviarPedidoWhatsApp('4 tacos + 1 Agua', 78)">
+                                <p>4 tacos + 1 Agua</p>
+                                <span class="combo-price">$78.00</span>
+                            </div>
+                        </div>
+                        <div class="promo-details">
+                            <p class="schedule">⏰ Martes a Sábado 7:30 AM - 12:30 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-content family-promo">
+                        <h3>PROMOCIÓN FAMILIAR</h3>
+                       <div class="combo-option big-combo" 
+                            onclick="enviarPedidoWhatsApp('20 tacos + 4 aguas', 380)">
+                        <p>20 tacos + 4 aguas</p>
+                           <span class="combo-price">$380.00</span>
+                        </div>
+
+                        <div class="promo-details">
+                            <p class="location">📍 Calle 74 #477 entre 65 y 67<br>Fracc. Las Américas 1<br>(Alado de Lotus Esquites)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Columna de imagen -->
+            <div class="image-column">
+                <img src="img/img3.jpeg" alt="Tacos de canasta">
+            </div>
+        </div>
+    </div>
+</section>
+    <section class="menu-eventos" id="eventos">
+    <div class="container">
+        <h2>Elige un paquete para tu evento!</h2>
+        
+        <div class="guisos-container">
+            <h3>Puedes escoger de 4 a 6 guisos de nuestro delicioso menu</h3>
+            
+            <div class="columnas-guisos">
+                <!-- Columna 1 -->
+                <div class="columna">
+                    <ul class="lista-guisos">
+                        <li>Chicharrón prensado</li>
+                        <li>Frijoles con queso y longaniza</li>
+                        <li>Pollo en mole verde</li>
+                        <li>Tinga de pollo</li>
+                        <li>Papa con tocino</li>
+                        <li>Carne molida</li>
+                        <li>Milanesa al adobo</li>
+                        <li>Milanesa a la yucateca</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 2 -->
+                <div class="columna">
+                    <ul class="lista-guisos">
+                        <li>Papa con longaniza</li>
+                        <li>Pollo en mole poblano</li>
+                        <li>Pollo en rajas poblanas</li>
+                        <li>Papa con chuleta ahumada</li>
+                        <li>Chicharrón en salsa verde</li>
+                        <li>Huevo con longaniza</li>
+                        <li>Milanesa al ajo</li>
+                        <li>Puntas de filete a las finas hierbas</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3 -->
+                <div class="columna">
+                    <ul class="lista-guisos">
+                        <li>Frijoles con queso</li>
+                        <li>Pollo en mole almendrado</li>
+                        <li>Pollo a la leña</li>
+                        <li>Papa con queso y mantequilla</li>
+                        <li>Chicharrón en salsa roja</li>
+                        <li>Milanesa a la leña</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="opciones-vegetarianas">
+            <h3 class="titulo-vegetariano">Opciones vegetarianas</h3>
+            <div class="columnas-vegetarianas">
+                <ul class="lista-vegetariana">
+                    <li>Brócoli con queso y mantequilla</li>
+                    <li>Calabaza italiana con queso y mantequilla</li>
+                    <li>Champiñones con queso y mantequilla</li>
+                    <li>Frijol</li>
+                </ul>
+                <ul class="lista-vegetariana">
+                    <li>Coliflor con queso y mantequilla</li>
+                    <li>Rajas con crema</li>
+                    <li>Papa</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="incluye-todo">
+            <p><strong>Todos los paquetes incluyen lo siguiente:</strong></p>
+            <p>Cebolla asada con sal y pimienta, Cebolla con limón, 
+              , Salsa verde casera (no picante), Salsa de Habanero (picante), 
+               Servilletas, Platos desechables.</p>
+        </div>
+    </div>
+</section>
+    <!-- Galería -->
+<section class="gallery-section">
+    <div class="container">
+        <h2 class="section-title">Conocenos</h2>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="img/gallery1.jpg" alt="Tacos de canasta recién preparados">
+            </div>
+            <div class="gallery-item">
+                <img src="img/gallery2.jpg" alt="Variedad de guisos yucatecos">
+            </div>
+            <div class="gallery-item">
+                <img src="img/gallery3.jpg" alt="Paquete familiar de tacos">
+            </div>
+            <div class="gallery-item">
+                <img src="img/gallery4.jpg" alt="Evento con servicio incluido">
+            </div>
+        </div>
+        <p class="gallery-description">Descubre la esencia de nuestros tacos hechos con recetas tradicionales, 
+            ingredientes frescos y el sazón único que nos caracteriza. Cada imagen cuenta la historia de nuestro 
+            compromiso con la autenticidad yucateca.</p>
+    </div>
+</section>
+    <!-- Paquetes -->
+<section class="paquetes-eventos" id="paquetes">
+    <div class="container">
+        <h2 class="section-title">Charolas para llevar</h2>
+        
+        <div class="grid-paquetes">
+            <!-- Paquete 10 personas -->
+            <div class="paquete-card" 
+                data-personas="10"
+                data-tacos-4="40"
+                data-tacos-5="50"
+                data-tacos-6="60"
+                data-precio-4="680"
+                data-precio-5="850"
+                data-precio-6="1020">
+                <div class="cabecera-paquete">
+                    <h3>10 personas</h3>
+                    <span class="badge">Pa' que pruebes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">40 tacos</div>
+                        <div class="precio">$680</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">50 tacos</div>
+                        <div class="precio">$850</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">60 tacos</div>
+                        <div class="precio">$1,020</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 20 personas -->
+            <div class="paquete-card"
+                 data-personas="20"
+                 data-tacos-4="80"
+                 data-tacos-5="100"
+                 data-tacos-6="120"
+                 data-precio-4="1360"
+                 data-precio-5="1700"
+                 data-precio-6="2040">
+                <div class="cabecera-paquete">
+                    <h3>20 personas</h3>
+                    <span class="badge">Pa' tu reunión</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">80 tacos</div>
+                        <div class="precio">$1,360</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">100 tacos</div>
+                        <div class="precio">$1,700</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">120 tacos</div>
+                        <div class="precio">$2,040</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 30 personas -->
+            <div class="paquete-card"
+                 data-personas="30"
+                 data-tacos-4="120"
+                 data-tacos-5="150"
+                 data-tacos-6="180"
+                 data-precio-4="2040"
+                 data-precio-5="2550"
+                 data-precio-6="3060">
+                <div class="cabecera-paquete">
+                    <h3>30 personas</h3>
+                    <span class="badge">Pa' que convivas</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">120 tacos</div>
+                        <div class="precio">$2,040</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">150 tacos</div>
+                        <div class="precio">$2,550</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">180 tacos</div>
+                        <div class="precio">$3,060</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 40 personas -->
+            <div class="paquete-card"
+                 data-personas="40"
+                 data-tacos-4="160"
+                 data-tacos-5="200"
+                 data-tacos-6="240"
+                 data-precio-4="2720"
+                 data-precio-5="3400"
+                 data-precio-6="4080">
+                <div class="cabecera-paquete">
+                    <h3>40 personas</h3>
+                    <span class="badge">Pa' que festejes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">160 tacos</div>
+                        <div class="precio">$2,720</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">200 tacos</div>
+                        <div class="precio">$3,400</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">240 tacos</div>
+                        <div class="precio">$3,400</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 50 personas -->
+            <div class="paquete-card"
+                 data-personas="50"
+                 data-tacos-4="200"
+                 data-tacos-5="250"
+                 data-tacos-6="300"
+                 data-precio-4="3400"
+                 data-precio-5="4250"
+                 data-precio-6="5100">
+                <div class="cabecera-paquete">
+                    <h3>50 personas</h3>
+                    <span class="badge">Pa' que te enfiestes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">200 tacos</div>
+                        <div class="precio">$3,400</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">250 tacos</div>
+                        <div class="precio">$4,250</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">300 tacos</div>
+                        <div class="precio">$5,100</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 60 personas -->
+            <div class="paquete-card"
+                 data-personas="60"
+                 data-tacos-4="240"
+                 data-tacos-5="300"
+                 data-tacos-6="360"
+                 data-precio-4="4080"
+                 data-precio-5="5100"
+                 data-precio-6="6120">
+                <div class="cabecera-paquete">
+                    <h3>60 personas</h3>
+                    <span class="badge">Pa' que pruebes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">240 tacos</div>
+                        <div class="precio">$4,080</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">300 tacos</div>
+                        <div class="precio">$5,100</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">360 tacos</div>
+                        <div class="precio">$6,120</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 70 personas -->
+            <div class="paquete-card" 
+                 data-personas="70"
+                 data-tacos-4="280"
+                 data-tacos-5="350"
+                 data-tacos-6="420"
+                 data-precio-4="4760"
+                 data-precio-5="5950"
+                 data-precio-6="7140">
+                <div class="cabecera-paquete">
+                    <h3>70 personas</h3>
+                    <span class="badge">Pa' tu reunion</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">280 tacos</div>
+                        <div class="precio">$4,760</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">350 tacos</div>
+                        <div class="precio">$5,950</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">420 tacos</div>
+                        <div class="precio">$7,140</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 80 personas -->
+            <div class="paquete-card"
+                 data-personas="80"
+                 data-tacos-4="320"
+                 data-tacos-5="400"
+                 data-tacos-6="480"
+                 data-precio-4="5440"
+                 data-precio-5="6800"
+                 data-precio-6="8160">
+                <div class="cabecera-paquete">
+                    <h3>80 personas</h3>
+                    <span class="badge">Pa' que convivas</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">320 tacos</div>
+                        <div class="precio">$5,440</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">400 tacos</div>
+                        <div class="precio">$6,800</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">480 tacos</div>
+                        <div class="precio">$8,160</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+             <!-- Paquete 90 personas -->
+            <div class="paquete-card" 
+                 data-personas="90"
+                 data-tacos-4="360"
+                 data-tacos-5="450"
+                 data-tacos-6="540"
+                 data-precio-4="6120"
+                 data-precio-5="7650"
+                 data-precio-6="9180">
+                <div class="cabecera-paquete">
+                    <h3>90 personas</h3>
+                    <span class="badge">Pa' que festejes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">360 tacos</div>
+                        <div class="precio">$6,120</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">450 tacos</div>
+                        <div class="precio">$7,650</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">540 tacos</div>
+                        <div class="precio">$9,180</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+             <!-- Paquete 100 personas -->
+            <div class="paquete-card"
+                 data-personas="100"
+                 data-tacos-4="400"
+                 data-tacos-5="500"
+                 data-tacos-6="600"
+                 data-precio-4="6800"
+                 data-precio-5="8500"
+                 data-precio-6="10200">
+                <div class="cabecera-paquete">
+                    <h3>100 personas</h3>
+                    <span class="badge">Pa' que te enfiestes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">400 tacos</div>
+                        <div class="precio">$6,800</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">500 tacos</div>
+                        <div class="precio">$8,500</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">600 tacos</div>
+                        <div class="precio">$10,200</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+        </div>
+    </div>
+</section>
+    
+ <!-- Paquetes 2 -->
+<section class="paquetes-eventos" id="paquetes-servicio">
+    <div class="container">
+        <h2 class="section-title">Paquetes con servicio incluido</h2>
+        
+        <div class="grid-paquetes">
+            <!-- Paquete 20 personas -->
+            <div class="paquete-card"
+                 data-personas="20"
+                 data-tacos-4="80"
+                 data-tacos-5="100"
+                 data-tacos-6="120"
+                 data-precio-4="1520"
+                 data-precio-5="1900"
+                 data-precio-6="2280">
+                <div class="cabecera-paquete">
+                    <h3>20 personas</h3>
+                    <span class="badge">Pa' que pruebes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">80 tacos</div>
+                        <div class="precio">$1,520</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">100 tacos</div>
+                        <div class="precio">$1,900</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">120 tacos</div>
+                        <div class="precio">$2,280</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 30 personas -->
+            <div class="paquete-card"
+                 data-personas="30"
+                 data-tacos-4="120"
+                 data-tacos-5="150"
+                 data-tacos-6="180"
+                 data-precio-4="2280"
+                 data-precio-5="2850"
+                 data-precio-6="3420">
+                <div class="cabecera-paquete">
+                    <h3>30 personas</h3>
+                    <span class="badge">Pa' tu reunion</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">120 tacos</div>
+                        <div class="precio">$2,280</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">150 tacos</div>
+                        <div class="precio">$2,850</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">180 tacos</div>
+                        <div class="precio">$3,420</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 40 personas -->
+            <div class="paquete-card"
+                 data-personas="40"
+                     data-tacos-4="160"
+                     data-tacos-5="200"
+                     data-tacos-6="240"
+                     data-precio-4="3040"
+                     data-precio-5="3800"
+                     data-precio-6="4560">
+                <div class="cabecera-paquete" 
+                     >
+                    <h3>40 personas</h3>
+                    <span class="badge">Pa' que convivas</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">160 tacos</div>
+                        <div class="precio">$3,040</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">200 tacos</div>
+                        <div class="precio">$3,800</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">240 tacos</div>
+                        <div class="precio">$4,560</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 50 personas -->
+            <div class="paquete-card"
+                  data-personas="50"
+                 data-tacos-4="200"
+                 data-tacos-5="250"
+                 data-tacos-6="300"
+                 data-precio-4="3800"
+                 data-precio-5="4750"
+                 data-precio-6="5700">
+                <div class="cabecera-paquete">
+                    <h3>50 personas</h3>
+                    <span class="badge">Pa' que festejes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">200 tacos</div>
+                        <div class="precio">$3,800</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">250 tacos</div>
+                        <div class="precio">$4,750</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">300 tacos</div>
+                        <div class="precio">$5,700</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 60 personas -->
+            <div class="paquete-card"
+                 data-personas="60"
+                 data-tacos-4="240"
+                 data-tacos-5="300"
+                 data-tacos-6="360"
+                 data-precio-4="4560"
+                 data-precio-5="5700"
+                 data-precio-6="6840">
+                <div class="cabecera-paquete">
+                    <h3>60 personas</h3>
+                    <span class="badge">Pa' que te enfiestes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">240 tacos</div>
+                        <div class="precio">$4,560</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">300 tacos</div>
+                        <div class="precio">$5,700</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">360 tacos</div>
+                        <div class="precio">$6,840</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 70 personas -->
+            <div class="paquete-card"
+                 data-personas="70"
+                 data-tacos-4="280"
+                 data-tacos-5="350"
+                 data-tacos-6="420"
+                 data-precio-4="5320"
+                 data-precio-5="6650"
+                 data-precio-6="7980">
+                <div class="cabecera-paquete">
+                    <h3>70 personas</h3>
+                    <span class="badge">Pa' que pruebes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">280 tacos</div>
+                        <div class="precio">$5,320</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">350 tacos</div>
+                        <div class="precio">$6,650</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">420 tacos</div>
+                        <div class="precio">$7,980</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 80 personas -->
+            <div class="paquete-card"
+                 data-personas="80"
+                 data-tacos-4="320"
+                 data-tacos-5="400"
+                 data-tacos-6="480"
+                 data-precio-4="6080"
+                 data-precio-5="7600"
+                 data-precio-6="9120">
+                <div class="cabecera-paquete">
+                    <h3>80 personas</h3>
+                    <span class="badge">Pa' tu reunión</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">320 tacos</div>
+                        <div class="precio">$6,080</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">400 tacos</div>
+                        <div class="precio">$7,600</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">480 tacos</div>
+                        <div class="precio">$9,120</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+
+            <!-- Paquete 90 personas -->
+            <div class="paquete-card"
+                 data-personas="90"
+                 data-tacos-4="360"
+                 data-tacos-5="450"
+                 data-tacos-6="540"
+                 data-precio-4="6840"
+                 data-precio-5="8550"
+                 data-precio-6="10260">
+                <div class="cabecera-paquete">
+                    <h3>90 personas</h3>
+                    <span class="badge">Pa' que convivas</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">360 tacos</div>
+                        <div class="precio">$6,840</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">450 tacos</div>
+                        <div class="precio">$8,550</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">540 tacos</div>
+                        <div class="precio">$10,260</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+              <!-- Paquete 100 personas -->
+            <div class="paquete-card"
+                  data-personas="100"
+                 data-tacos-4="400"
+                 data-tacos-5="500"
+                 data-tacos-6="600"
+                 data-precio-4="7600"
+                 data-precio-5="9500"
+                 data-precio-6="11400">
+                <div class="cabecera-paquete">
+                    <h3>100 personas</h3>
+                    <span class="badge">Pa' que festejes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">400 tacos</div>
+                        <div class="precio">$7,600</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">500 tacos</div>
+                        <div class="precio">$9,500</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">600 tacos</div>
+                        <div class="precio">$11,400</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+                 <!-- Paquete 150 personas -->
+            <div class="paquete-card"
+                   data-personas="150"
+                 data-tacos-4="600"
+                 data-tacos-5="750"
+                 data-tacos-6="900"
+                 data-precio-4="11400"
+                 data-precio-5="14250"
+                 data-precio-6="17100">
+                <div class="cabecera-paquete">
+                    <h3>150 personas</h3>
+                    <span class="badge">Pa' que te enfiestes</span>
+                </div>
+                <div class="especificaciones">
+                    <div class="item-especificacion">
+                        <div class="cantidad">600 tacos</div>
+                        <div class="precio">$11,400</div>
+                        <div class="por-persona">4 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">750 tacos</div>
+                        <div class="precio">$14,250</div>
+                        <div class="por-persona">5 por persona</div>
+                    </div>
+                    <div class="item-especificacion">
+                        <div class="cantidad">900 tacos</div>
+                        <div class="precio">$17,100</div>
+                        <div class="por-persona">6 por persona</div>
+                    </div>
+                </div>
+                <button class="cta-button small">Solicitar paquete</button>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <div class="formulario-overlay" id="formOverlay">
+    <div class="formulario-evento">
+        <div class="form-header">
+            <a href="#" class="volver-link">← Volver</a>
+            <h2>Compártenos la información de tu evento</h2>
+        </div>
+
+        <form id="solicitudEvento">
+            <div class="form-grid">
+                <!-- Columna Izquierda -->
+                <div class="form-column">
+                    <div class="input-group">
+                        <label>Nombre del solicitante</label>
+                        <input type="text" name="nombre" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Fecha del evento</label>
+                        <input type="date" name="fecha" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Hora del evento</label>
+                        <input type="time" name="hora" required>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha -->
+                <div class="form-column">
+                    <div class="input-group">
+                        <label>Lugar del evento</label>
+                        <input type="text" name="lugar" required>
+                    </div>
+                    
+                    <div class="input-group">
+                    <label>Cantidad de personas</label>
+                    <input type="number" name="personas" min="10" required readonly>
+                    </div>
+                    
+                  <div class="input-group">
+                <label>Cantidad de tacos</label>
+                <select class="tacos-select" name="tacos" required></select>
+                </div>
+                </div>
+            </div>
+
+            <!-- Selección de guisos -->
+            <div class="guisos-container">
+                <h3>Elige mínimo 4 guisos</h3>
+                <div class="guisos-grid">
+                    <!-- Repetir este bloque por cada guiso -->
+                    <div class="guiso-option">
+                        <select class="guiso-select" required>
+                            <option value="">Seleccionar guiso</option>
+                            <option>Chicharrón prensado</option>
+                            <option>Pollo en mole verde</option>
+                             <option>Chicharrón prensado</option>
+                            <option>Frijoles con queso y longaniza</option>
+                            <option>Pollo en mole verde</option>
+                            <option>Tinga de pollo</option>
+                            <option>Papa con tocino</option>
+                            <option>Carne molida</option>
+                            <option>Milanesa al adobo</option>
+                            <option>Milanesa a la yucateca</option>
+                            <option>Papa con longaniza</option>
+                            <option>Pollo en mole poblano</option>
+                            <option>Pollo en rajas poblanas</option>
+                            <option>Papa con chuleta ahumada</option>
+                            <option>Chicharrón en salsa verde</option>
+                            <option>Huevo con longaniza</option>
+                            <option>Milanesa al ajo</option>
+                            <option>Puntas de filete a las finas hierbas</option>
+                            <option>Frijoles con queso</option>
+                            <option>Pollo en mole almendrado</option>
+                            <option>Pollo a la leña</option>
+                            <option>Papa con queso y mantequilla</option>
+                            <option>Chicharrón en salsa roja</option>
+                            <option>Milanesa a la leña</option>
+
+                            <!-- Opciones vegetarianas -->
+                            <option>Brócoli con queso y mantequilla</option>
+                            <option>Calabaza italiana con queso y mantequilla</option>
+                            <option>Champiñones con queso y mantequilla</option>
+                            <option>Frijol</option>
+                            <option>Coliflor con queso y mantequilla</option>
+                            <option>Rajas con crema</option>
+                            <option>Papa</option>
+                        </select>
+                    </div>
+                     <div class="guiso-option">
+                    <select class="guiso-select" required>
+                        <option value="">Seleccionar guiso</option>
+                        <option>Chicharrón prensado</option>
+                        <option>Frijoles con queso y longaniza</option>
+                        <option>Pollo en mole verde</option>
+                        <option>Tinga de pollo</option>
+                        <option>Papa con tocino</option>
+                        <option>Carne molida</option>
+                        <option>Milanesa al adobo</option>
+                        <option>Milanesa a la yucateca</option>
+                        <option>Papa con longaniza</option>
+                        <option>Pollo en mole poblano</option>
+                        <option>Pollo en rajas poblanas</option>
+                        <option>Papa con chuleta ahumada</option>
+                        <option>Chicharrón en salsa verde</option>
+                        <option>Huevo con longaniza</option>
+                        <option>Milanesa al ajo</option>
+                        <option>Puntas de filete a las finas hierbas</option>
+                        <option>Frijoles con queso</option>
+                        <option>Pollo en mole almendrado</option>
+                        <option>Pollo a la leña</option>
+                        <option>Papa con queso y mantequilla</option>
+                        <option>Chicharrón en salsa roja</option>
+                        <option>Milanesa a la leña</option>
+                        <option>Brócoli con queso y mantequilla</option>
+                        <option>Calabaza italiana con queso y mantequilla</option>
+                        <option>Champiñones con queso y mantequilla</option>
+                        <option>Frijol</option>
+                        <option>Coliflor con queso y mantequilla</option>
+                        <option>Rajas con crema</option>
+                        <option>Papa</option>
+                    </select>
+                </div>
+                                 <div class="guiso-option">
+                    <select class="guiso-select" required>
+                        <option value="">Seleccionar guiso</option>
+                        <option>Chicharrón prensado</option>
+                        <option>Frijoles con queso y longaniza</option>
+                        <option>Pollo en mole verde</option>
+                        <option>Tinga de pollo</option>
+                        <option>Papa con tocino</option>
+                        <option>Carne molida</option>
+                        <option>Milanesa al adobo</option>
+                        <option>Milanesa a la yucateca</option>
+                        <option>Papa con longaniza</option>
+                        <option>Pollo en mole poblano</option>
+                        <option>Pollo en rajas poblanas</option>
+                        <option>Papa con chuleta ahumada</option>
+                        <option>Chicharrón en salsa verde</option>
+                        <option>Huevo con longaniza</option>
+                        <option>Milanesa al ajo</option>
+                        <option>Puntas de filete a las finas hierbas</option>
+                        <option>Frijoles con queso</option>
+                        <option>Pollo en mole almendrado</option>
+                        <option>Pollo a la leña</option>
+                        <option>Papa con queso y mantequilla</option>
+                        <option>Chicharrón en salsa roja</option>
+                        <option>Milanesa a la leña</option>
+                        <option>Brócoli con queso y mantequilla</option>
+                        <option>Calabaza italiana con queso y mantequilla</option>
+                        <option>Champiñones con queso y mantequilla</option>
+                        <option>Frijol</option>
+                        <option>Coliflor con queso y mantequilla</option>
+                        <option>Rajas con crema</option>
+                        <option>Papa</option>
+                    </select>
+                </div>
+                                 <div class="guiso-option">
+                    <select class="guiso-select" required>
+                        <option value="">Seleccionar guiso</option>
+                        <option>Chicharrón prensado</option>
+                        <option>Frijoles con queso y longaniza</option>
+                        <option>Pollo en mole verde</option>
+                        <option>Tinga de pollo</option>
+                        <option>Papa con tocino</option>
+                        <option>Carne molida</option>
+                        <option>Milanesa al adobo</option>
+                        <option>Milanesa a la yucateca</option>
+                        <option>Papa con longaniza</option>
+                        <option>Pollo en mole poblano</option>
+                        <option>Pollo en rajas poblanas</option>
+                        <option>Papa con chuleta ahumada</option>
+                        <option>Chicharrón en salsa verde</option>
+                        <option>Huevo con longaniza</option>
+                        <option>Milanesa al ajo</option>
+                        <option>Puntas de filete a las finas hierbas</option>
+                        <option>Frijoles con queso</option>
+                        <option>Pollo en mole almendrado</option>
+                        <option>Pollo a la leña</option>
+                        <option>Papa con queso y mantequilla</option>
+                        <option>Chicharrón en salsa roja</option>
+                        <option>Milanesa a la leña</option>
+                        <option>Brócoli con queso y mantequilla</option>
+                        <option>Calabaza italiana con queso y mantequilla</option>
+                        <option>Champiñones con queso y mantequilla</option>
+                        <option>Frijol</option>
+                        <option>Coliflor con queso y mantequilla</option>
+                        <option>Rajas con crema</option>
+                        <option>Papa</option>
+                    </select>
+                </div>   
+                     <div class="guiso-option">
+                    <select class="guiso-select" required>
+                        <option value="">Seleccionar guiso</option>
+                        <option>Chicharrón prensado</option>
+                        <option>Frijoles con queso y longaniza</option>
+                        <option>Pollo en mole verde</option>
+                        <option>Tinga de pollo</option>
+                        <option>Papa con tocino</option>
+                        <option>Carne molida</option>
+                        <option>Milanesa al adobo</option>
+                        <option>Milanesa a la yucateca</option>
+                        <option>Papa con longaniza</option>
+                        <option>Pollo en mole poblano</option>
+                        <option>Pollo en rajas poblanas</option>
+                        <option>Papa con chuleta ahumada</option>
+                        <option>Chicharrón en salsa verde</option>
+                        <option>Huevo con longaniza</option>
+                        <option>Milanesa al ajo</option>
+                        <option>Puntas de filete a las finas hierbas</option>
+                        <option>Frijoles con queso</option>
+                        <option>Pollo en mole almendrado</option>
+                        <option>Pollo a la leña</option>
+                        <option>Papa con queso y mantequilla</option>
+                        <option>Chicharrón en salsa roja</option>
+                        <option>Milanesa a la leña</option>
+                        <option>Brócoli con queso y mantequilla</option>
+                        <option>Calabaza italiana con queso y mantequilla</option>
+                        <option>Champiñones con queso y mantequilla</option>
+                        <option>Frijol</option>
+                        <option>Coliflor con queso y mantequilla</option>
+                        <option>Rajas con crema</option>
+                        <option>Papa</option>
+                    </select>
+                </div>
+                    <div class="guiso-option">
+                        <select class="guiso-select" required>
+                            <option value="">Seleccionar guiso</option>
+                            <option>Chicharrón prensado</option>
+                            <option>Pollo en mole verde</option>
+                             <option>Chicharrón prensado</option>
+                            <option>Frijoles con queso y longaniza</option>
+                            <option>Pollo en mole verde</option>
+                            <option>Tinga de pollo</option>
+                            <option>Papa con tocino</option>
+                            <option>Carne molida</option>
+                            <option>Milanesa al adobo</option>
+                            <option>Milanesa a la yucateca</option>
+                            <option>Papa con longaniza</option>
+                            <option>Pollo en mole poblano</option>
+                            <option>Pollo en rajas poblanas</option>
+                            <option>Papa con chuleta ahumada</option>
+                            <option>Chicharrón en salsa verde</option>
+                            <option>Huevo con longaniza</option>
+                            <option>Milanesa al ajo</option>
+                            <option>Puntas de filete a las finas hierbas</option>
+                            <option>Frijoles con queso</option>
+                            <option>Pollo en mole almendrado</option>
+                            <option>Pollo a la leña</option>
+                            <option>Papa con queso y mantequilla</option>
+                            <option>Chicharrón en salsa roja</option>
+                            <option>Milanesa a la leña</option>
+
+                            <!-- Opciones vegetarianas -->
+                            <option>Brócoli con queso y mantequilla</option>
+                            <option>Calabaza italiana con queso y mantequilla</option>
+                            <option>Champiñones con queso y mantequilla</option>
+                            <option>Frijol</option>
+                            <option>Coliflor con queso y mantequilla</option>
+                            <option>Rajas con crema</option>
+                            <option>Papa</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="cta-button">Confirmar solicitud</button>
+        </form>
+    </div>
+</div>
+    <script>
+document.querySelectorAll('.cta-button.small').forEach(button => {
+    button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const paqueteCard = e.target.closest('.paquete-card');
+        const seccionPadre = paqueteCard.closest('section');
+        
+        // Determinar tipo de paquete
+        let tipoPaquete = 'Charola para llevar';
+        if(seccionPadre && seccionPadre.id === 'paquetes-servicio') {
+            tipoPaquete = 'Paquete con servicio incluido';
+        }
+        
+        if (!paqueteCard) {
+            console.error("No se encontró el elemento .paquete-card");
+            return;
+        }
+        
+        // Capturar datos del paquete
+        const paqueteData = {
+            personas: parseInt(paqueteCard.dataset.personas) || 10,
+            tacos4: paqueteCard.dataset.tacos4 || (paqueteCard.dataset.personas * 4).toString(),
+            tacos5: paqueteCard.dataset.tacos5 || (paqueteCard.dataset.personas * 5).toString(),
+            tacos6: paqueteCard.dataset.tacos6 || (paqueteCard.dataset.personas * 6).toString(),
+            tipo: tipoPaquete
+        };
+        
+        // Mostrar formulario
+        const formularioOverlay = document.getElementById('formOverlay');
+        if (formularioOverlay) {
+            formularioOverlay.style.display = 'block';
+        }
+        
+        // Actualizar cantidad de personas
+        const personasInput = document.querySelector('input[name="personas"]');
+        if (personasInput) {
+            personasInput.value = paqueteData.personas;
+        }
+        
+        // Generar opciones de tacos
+        const tacosSelect = document.querySelector('.tacos-select');
+        if (tacosSelect) {
+            tacosSelect.innerHTML = `
+                <option value="">Seleccione cantidad...</option>
+                <option value="${paqueteData.tacos4}">${paqueteData.tacos4} tacos (4 por persona)</option>
+                <option value="${paqueteData.tacos5}">${paqueteData.tacos5} tacos (5 por persona)</option>
+                <option value="${paqueteData.tacos6}">${paqueteData.tacos6} tacos (6 por persona)</option>
+            `;
+            tacosSelect.value = paqueteData.tacos5;
+            
+            // Inicializar con la cantidad de tacos seleccionada
+            const tacosIniciales = parseInt(tacosSelect.value) || 0;
+            updateGuisosDisponibles(tacosIniciales);
+            
+            // Configurar evento de cambio
+            tacosSelect.addEventListener('change', function() {
+                const tacos = parseInt(this.value) || 0;
+                updateGuisosDisponibles(tacos);
+            });
+        }
+
+        // Guardar tipo de paquete
+        const solicitudEvento = document.getElementById('solicitudEvento');
+        if (solicitudEvento) {
+            solicitudEvento.dataset.tipoPaquete = paqueteData.tipo;
+        }
+    });
+});
+
+// Función para actualizar guisos disponibles
+function updateGuisosDisponibles(tacos) {
+    let minGuisos = 4;
+    let maxGuisos = 4;
+    
+    if (tacos >= 150) {
+        maxGuisos = 6;
+    } else if (tacos >= 100) {
+        maxGuisos = 5;
+    }
+    
+    // Actualizar título si existe
+    const tituloGuisos = document.querySelector('#titulo-guisos');
+    if (tituloGuisos) {
+        if (tacos >= 150) {
+            tituloGuisos.textContent = 'Elige mínimo 4 guisos (máximo 6)';
+        } else if (tacos >= 100) {
+            tituloGuisos.textContent = 'Elige mínimo 4 guisos (máximo 5)';
+        } else {
+            tituloGuisos.textContent = 'Elige exactamente 4 guisos';
+        }
+    }
+    
+    // Mostrar/ocultar opciones de guisos
+    const guisoOptions = document.querySelectorAll('.guiso-option');
+    guisoOptions.forEach((option, index) => {
+        if (option) {
+            if (index < maxGuisos) {
+                option.style.display = '';
+                option.classList.remove('oculto');
+                
+                // Establecer required en los selectores de guisos
+                const select = option.querySelector('select');
+                if (select) {
+                    select.required = index < minGuisos;
+                }
+            } else {
+                option.style.display = 'none';
+                option.classList.add('oculto');
+                
+                // Limpiar selectores ocultos
+                const select = option.querySelector('select');
+                if (select) {
+                    select.required = false;
+                    select.value = '';
+                }
+            }
+        }
+    });
+}
+
+// Validación del formulario
+const solicitudEvento = document.getElementById('solicitudEvento');
+if (solicitudEvento) {
+    solicitudEvento.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const tipoPaquete = this.dataset.tipoPaquete || 'Tipo de paquete no especificado';
+        const formData = new FormData(this);
+        const tacos = parseInt(formData.get('tacos')) || 0;
+        
+        // Validar guisos - solo contar los visibles con valor
+        const guisoSelects = document.querySelectorAll('.guiso-select');
+        const guisosSeleccionados = Array.from(guisoSelects)
+            .filter(select => {
+                const parent = select.closest('.guiso-option');
+                return parent && 
+                       !parent.classList.contains('oculto') && 
+                       parent.style.display !== 'none' && 
+                       select.value.trim() !== '';
+            }).length;
+        
+        let minGuisos = 4;
+        let maxGuisos = 4;
+        
+        if (tacos >= 150) {
+            maxGuisos = 6;
+        } else if (tacos >= 100) {
+            maxGuisos = 5;
+        }
+        
+        // Validación según cantidad de tacos
+        if (tacos < 100 && guisosSeleccionados !== minGuisos) {
+            alert(`Debes seleccionar exactamente ${minGuisos} guisos`);
+            return;
+        }
+        
+        if (tacos >= 100) {
+            if (guisosSeleccionados < minGuisos) {
+                alert(`Debes seleccionar al menos ${minGuisos} guisos`);
+                return;
+            }
+            if (guisosSeleccionados > maxGuisos) {
+                alert(`Máximo permitido: ${maxGuisos} guisos`);
+                return;
+            }
+        }
+        
+        // Construir mensaje
+        const nombre = formData.get('nombre') ? formData.get('nombre').toUpperCase() : '';
+        const hora = formData.get('hora') ? formData.get('hora').replace('.', ':') : '';
+        
+        const mensaje = 
+            `*${tipoPaquete.toUpperCase()}*\n\n` +
+            `👤 *Solicitante:* ${nombre}\n` +
+            `🗓 *Fecha:* ${formData.get('fecha') || ''}\n` +
+            `⏰ *Hora:* ${hora}\n` +
+            `📍 *Lugar:* ${formData.get('lugar') || ''}\n` +
+            `👥 *Personas:* ${parseInt(formData.get('personas')) || 0}\n` +
+            `🌮 *Tacos:* ${tacos}\n` +
+            `🍴 *Guisos (${guisosSeleccionados}):*\n${Array.from(guisoSelects)
+                .filter(select => {
+                    const parent = select.closest('.guiso-option');
+                    return parent && 
+                           !parent.classList.contains('oculto') && 
+                           parent.style.display !== 'none' && 
+                           select.value.trim() !== '';
+                })
+                .map(select => `➡️ ${select.value}`)
+                .join('\n')}`;
+        
+        const enlace = `https://wa.me/529992787091?text=${encodeURIComponent(mensaje)}`;
+        window.open(enlace, '_blank');
+        
+        const formOverlay = document.getElementById('formOverlay');
+        if (formOverlay) {
+            formOverlay.style.display = 'none';
+        }
+    });
+}
+
+// Botón para volver
+const volverLink = document.querySelector('.volver-link');
+if (volverLink) {
+    volverLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        const formOverlay = document.getElementById('formOverlay');
+        if (formOverlay) {
+            formOverlay.style.display = 'none';
+        }
+    });
+}
+
+// Inicializar al cargar la página
+window.addEventListener('DOMContentLoaded', function() {
+    const tacosSelect = document.querySelector('.tacos-select');
+    if (tacosSelect && tacosSelect.value) {
+        const tacos = parseInt(tacosSelect.value) || 0;
+        updateGuisosDisponibles(tacos);
+    }
+});
+        function enviarPedidoWhatsApp(pedido, precio) {
+    const mensaje = `¡Hola! Quiero pedir la promoción:\n\n*${pedido}*\nPrecio: $${precio}\n\n¿Podrían ayudarme con mi pedido?`;
+    const enlace = `https://wa.me/529992787091?text=${encodeURIComponent(mensaje)}`;
+    window.open(enlace, '_blank');
+}
+</script>
+    
+     <!-- footer -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Columna 1: Logo e info -->
+            <div class="footer-col">
+                <div class="footer-logo">LA CANASTA YUCATECA</div>
+                <p class="footer-text">Los auténticos tacos de canasta con sabor yucateco desde 2022</p>
+                <div class="footer-contacto">
+                    <p><i class="fas fa-phone"></i> (999) 278 7091</p>
+                    <p><i class="fas fa-envelope"></i> cielmchacong97@gmail.com</p>
+                </div>
+            </div>
+
+            <!-- Columna 2: Enlaces rápidos -->
+            <div class="footer-col">
+                <h4 class="footer-title">Enlaces rápidos</h4>
+                <ul class="footer-links">
+                     <li><a href="#promociones">Promociones</a></li>
+                    <li><a href="#eventos">Eventos</a></li>
+                    <li><a href="#paquetes">Charolas</a></li>
+                    <li><a href="#paquetes-servicio">Paquetes con servicio</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Horarios -->
+            <div class="footer-col">
+                <h4 class="footer-title">Horarios</h4>
+                <div class="horarios">
+                    <p>Martes a Sabado: 7:30 AM - 2:00 PM</p>
+                    <p>Domingo: Cerrado</p>
+                </div>
+            </div>
+
+            <!-- Columna 4: Redes sociales -->
+            <div class="footer-col">
+                <h4 class="footer-title">Síguenos</h4>
+               <div class="footer-social">
+    <a href="https://www.facebook.com/people/Tacos-de-canasta-La-canasta-Yucateca/100085831440625/?rdid=UbV5nYDjOAEP7qJB&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17iVfUzuz7%2F" 
+       target="_blank" 
+       rel="noopener noreferrer">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://www.instagram.com/lacanastayucateca?utm_source=qr&igsh=bXQyaXd2NzY4ZXBx" 
+       target="_blank" 
+       rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://wa.me/529992787091?text="><i class="fab fa-whatsapp"></i></a>
+</div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 La Canasta Yucateca. Todos los derechos reservados</p>
+            <div class="legal-links">
+                <a href="#">Términos de servicio</a>
+                <a href="#">Política de privacidad</a>
+            </div>
+        </div>
+    </div>
+  <div class="footer-col">
+    <div class="desarrollo-linea">
+        <h4 class="desarrolador">Desarrollo</h4>
+        <div class="info-desarrollador">
+            <span>Victor de Jesús Zurita Aguilar</span>
+            <span class="separador">•</span>
+            <span>victorza2599@gmail.com</span>
+            <span class="separador">•</span>
+            <span>917-106-0078</span>
+        </div>
+    </div>
+</div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const navLinks = document.querySelectorAll('a[href^="#"]');
+    const mainNav = document.querySelector('.main-nav');
+    const navHeight = mainNav ? mainNav.offsetHeight : 80;
+    
+    // Prevenir cualquier comportamiento predeterminado de desplazamiento
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation(); 
+            
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (!targetElement) return;
+            
+            // Desactivar temporalmente cualquier transición en la página
+            document.body.style.overflow = 'hidden';
+            
+            // Calcular posición con compensación
+            const elementTop = targetElement.getBoundingClientRect().top;
+            const offsetTop = elementTop + window.pageYOffset - navHeight - 10; // 10px extra de margen
+            
+            // Hacer el scroll de manera forzada
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'auto' // Usar 'auto' en lugar de 'smooth' para evitar interrupciones
+            });
+            
+            // Pequeño retraso y luego restaurar overflow
+            setTimeout(() => {
+                document.body.style.overflow = '';
+                
+                // Doble verificación de la posición
+                const newElementTop = targetElement.getBoundingClientRect().top;
+                if (Math.abs(newElementTop - navHeight) > 5) {
+                    window.scrollTo({
+                        top: window.pageYOffset + newElementTop - navHeight - 10,
+                        behavior: 'auto'
+                    });
+                }
+            }, 50);
+            
+            history.pushState(null, null, targetId);
+        });
+    });
+});
+</script>
+</body>
+</html>
