@@ -19,8 +19,8 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 - [x] **Dirección inconsistente** — actualizada a la nueva dirección: Calle 100-2 #142h entre 49d y 51a, Las Américas II (texto, enlace de Google Maps y mapa de fondo).
 - [x] **Horario inconsistente** — unificado a martes a sábado de 7:30 AM a 2:00 PM (promoción y footer).
 - [x] **El precio no se envía por WhatsApp** — el mensaje incluye el precio de la opción elegida y el selector de tacos muestra el precio de cada opción.
-- [ ] **Guisos repetidos permitidos** — se puede elegir el mismo guiso en todos los selectores. Validar que no se repitan (o deshabilitar los ya elegidos).
-- [ ] **Opciones duplicadas en los selectores** — "Chicharrón prensado" y "Pollo en mole verde" aparecen dos veces en el 1.er y 6.º selector (~L957-961 y ~L1131-1135).
+- [x] **Guisos repetidos permitidos** — los guisos ya elegidos se deshabilitan en los demás selectores y se valida al enviar.
+- [x] **Opciones duplicadas en los selectores** — "Chicharrón prensado" y "Pollo en mole verde" aparecen dos veces en el 1.er y 6.º selector (~L957-961 y ~L1131-1135).
 - [ ] **Reglas de guisos contradictorias** — el menú dice "de 4 a 6 guisos", pero con menos de 100 tacos se exigen exactamente 4. Además el título "Elige mínimo 4 guisos" (~L951) nunca cambia porque el código busca `#titulo-guisos`, que no existe (~L1254). *Definir la regla real con el negocio.*
 - [ ] **Formulario incompleto** — no pide teléfono del cliente y acepta fechas pasadas (falta `min` en el campo de fecha).
 - [ ] **Botón "Cotizar evento" mal dirigido** — lleva a `#eventos` (menú de guisos) en lugar de a los paquetes (~L68).

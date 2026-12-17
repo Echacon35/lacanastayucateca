@@ -952,8 +952,6 @@
                     <div class="guiso-option">
                         <select class="guiso-select" required>
                             <option value="">Seleccionar guiso</option>
-                            <option>Chicharrón prensado</option>
-                            <option>Pollo en mole verde</option>
                              <option>Chicharrón prensado</option>
                             <option>Frijoles con queso y longaniza</option>
                             <option>Pollo en mole verde</option>
@@ -1126,8 +1124,6 @@
                     <div class="guiso-option">
                         <select class="guiso-select" required>
                             <option value="">Seleccionar guiso</option>
-                            <option>Chicharrón prensado</option>
-                            <option>Pollo en mole verde</option>
                              <option>Chicharrón prensado</option>
                             <option>Frijoles con queso y longaniza</option>
                             <option>Pollo en mole verde</option>
@@ -1296,7 +1292,30 @@ function updateGuisosDisponibles(tacos) {
             }
         }
     });
+
+    // Los selectores ocultos se limpiaron: liberar sus guisos en los demás
+    bloquearGuisosRepetidos();
 }
+
+// Deshabilita en cada selector los guisos que ya se eligieron en otro,
+// para que no se pueda escoger el mismo guiso dos veces
+function bloquearGuisosRepetidos() {
+    const selects = Array.from(document.querySelectorAll('.guiso-select'));
+    selects.forEach(select => {
+        const elegidosEnOtros = selects
+            .filter(otro => otro !== select && otro.value)
+            .map(otro => otro.value);
+        Array.from(select.options).forEach(opcion => {
+            if (opcion.value) {
+                opcion.disabled = elegidosEnOtros.includes(opcion.value);
+            }
+        });
+    });
+}
+
+document.querySelectorAll('.guiso-select').forEach(select => {
+    select.addEventListener('change', bloquearGuisosRepetidos);
+});
 
 // Validación del formulario
 const solicitudEvento = document.getElementById('solicitudEvento');
@@ -1318,7 +1337,17 @@ if (solicitudEvento) {
                        parent.style.display !== 'none' && 
                        select.value.trim() !== '';
             }).length;
-        
+
+        // Validar que no haya guisos repetidos (respaldo por si el navegador
+        // no respeta las opciones deshabilitadas)
+        const valoresGuisos = Array.from(guisoSelects)
+            .map(select => select.value.trim())
+            .filter(valor => valor !== '');
+        if (new Set(valoresGuisos).size !== valoresGuisos.length) {
+            alert('No puedes elegir el mismo guiso más de una vez');
+            return;
+        }
+
         let minGuisos = 4;
         let maxGuisos = 4;
         
