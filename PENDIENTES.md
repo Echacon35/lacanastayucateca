@@ -17,7 +17,7 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 ## 🔴 Alta prioridad
 
 - [x] **Dirección inconsistente** — actualizada a la nueva dirección: Calle 100-2 #142h entre 49d y 51a, Las Américas II (texto, enlace de Google Maps y mapa de fondo).
-- [ ] **Horario inconsistente** — la promoción dice "7:30 AM - 12:30 PM" (~L103) y el footer "7:30 AM - 2:00 PM" (~L1429). *Confirmar el horario correcto.*
+- [x] **Horario inconsistente** — unificado a martes a sábado de 7:30 AM a 2:00 PM (promoción y footer).
 - [ ] **El precio no se envía por WhatsApp** — el mensaje del formulario de paquetes no incluye el precio, aunque está disponible en los atributos `data-precio-*` de cada tarjeta.
 - [ ] **Guisos repetidos permitidos** — se puede elegir el mismo guiso en todos los selectores. Validar que no se repitan (o deshabilitar los ya elegidos).
 - [ ] **Opciones duplicadas en los selectores** — "Chicharrón prensado" y "Pollo en mole verde" aparecen dos veces en el 1.er y 6.º selector (~L957-961 y ~L1131-1135).
