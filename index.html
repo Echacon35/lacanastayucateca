@@ -131,7 +131,7 @@
         <h2>¡Elige un paquete para tu evento!</h2>
         
         <div class="guisos-container">
-            <h3>Puedes escoger de 4 a 6 guisos de nuestro delicioso menú</h3>
+            <h3>Escoge un guiso por cada taco por persona de tu paquete: 4, 5 o 6 guisos de nuestro delicioso menú</h3>
             
             <div class="columnas-guisos">
                 <!-- Columna 1 -->
@@ -946,7 +946,7 @@
 
             <!-- Selección de guisos -->
             <div class="guisos-container">
-                <h3>Elige mínimo 4 guisos</h3>
+                <h3 id="titulo-guisos">Elige tus guisos</h3>
                 <div class="guisos-grid">
                     <!-- Repetir este bloque por cada guiso -->
                     <div class="guiso-option">
@@ -1213,21 +1213,14 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
             const textoPrecio = (precio) => precio ? ` — ${formatearPrecio(precio)}` : '';
             tacosSelect.innerHTML = `
                 <option value="">Seleccione cantidad...</option>
-                <option value="${paqueteData.tacos4}" data-precio="${paqueteData.precio4}">${paqueteData.tacos4} tacos (4 por persona)${textoPrecio(paqueteData.precio4)}</option>
-                <option value="${paqueteData.tacos5}" data-precio="${paqueteData.precio5}">${paqueteData.tacos5} tacos (5 por persona)${textoPrecio(paqueteData.precio5)}</option>
-                <option value="${paqueteData.tacos6}" data-precio="${paqueteData.precio6}">${paqueteData.tacos6} tacos (6 por persona)${textoPrecio(paqueteData.precio6)}</option>
+                <option value="${paqueteData.tacos4}" data-precio="${paqueteData.precio4}" data-por-persona="4">${paqueteData.tacos4} tacos (4 por persona)${textoPrecio(paqueteData.precio4)}</option>
+                <option value="${paqueteData.tacos5}" data-precio="${paqueteData.precio5}" data-por-persona="5">${paqueteData.tacos5} tacos (5 por persona)${textoPrecio(paqueteData.precio5)}</option>
+                <option value="${paqueteData.tacos6}" data-precio="${paqueteData.precio6}" data-por-persona="6">${paqueteData.tacos6} tacos (6 por persona)${textoPrecio(paqueteData.precio6)}</option>
             `;
             tacosSelect.value = paqueteData.tacos5;
-            
-            // Inicializar con la cantidad de tacos seleccionada
-            const tacosIniciales = parseInt(tacosSelect.value) || 0;
-            updateGuisosDisponibles(tacosIniciales);
-            
-            // Configurar evento de cambio
-            tacosSelect.addEventListener('change', function() {
-                const tacos = parseInt(this.value) || 0;
-                updateGuisosDisponibles(tacos);
-            });
+
+            // Mostrar los guisos que corresponden a la opción inicial
+            updateGuisosDisponibles();
         }
 
         // Guardar tipo de paquete
@@ -1243,41 +1236,39 @@ function formatearPrecio(precio) {
     return `$${precio.toLocaleString('es-MX')} MXN`;
 }
 
-// Función para actualizar guisos disponibles
-function updateGuisosDisponibles(tacos) {
-    let minGuisos = 4;
-    let maxGuisos = 4;
-    
-    if (tacos >= 150) {
-        maxGuisos = 6;
-    } else if (tacos >= 100) {
-        maxGuisos = 5;
-    }
-    
-    // Actualizar título si existe
+// Regla del negocio: se eligen tantos guisos como tacos por persona
+// (4 tacos por persona = 4 guisos, 5 = 5 guisos, 6 = 6 guisos).
+// Devuelve 0 si todavía no se ha elegido la cantidad de tacos.
+function guisosRequeridos() {
+    const tacosSelect = document.querySelector('.tacos-select');
+    if (!tacosSelect || !tacosSelect.value) return 0;
+    const opcion = tacosSelect.options[tacosSelect.selectedIndex];
+    return parseInt(opcion.dataset.porPersona) || 0;
+}
+
+// Muestra solo los selectores de guisos que corresponden al paquete
+function updateGuisosDisponibles() {
+    const numGuisos = guisosRequeridos();
+
     const tituloGuisos = document.querySelector('#titulo-guisos');
     if (tituloGuisos) {
-        if (tacos >= 150) {
-            tituloGuisos.textContent = 'Elige mínimo 4 guisos (máximo 6)';
-        } else if (tacos >= 100) {
-            tituloGuisos.textContent = 'Elige mínimo 4 guisos (máximo 5)';
-        } else {
-            tituloGuisos.textContent = 'Elige exactamente 4 guisos';
-        }
+        tituloGuisos.textContent = numGuisos
+            ? `Elige ${numGuisos} guisos`
+            : 'Primero elige la cantidad de tacos';
     }
-    
+
     // Mostrar/ocultar opciones de guisos
     const guisoOptions = document.querySelectorAll('.guiso-option');
     guisoOptions.forEach((option, index) => {
         if (option) {
-            if (index < maxGuisos) {
+            if (index < numGuisos) {
                 option.style.display = '';
                 option.classList.remove('oculto');
-                
-                // Establecer required en los selectores de guisos
+
+                // Todos los selectores visibles son obligatorios
                 const select = option.querySelector('select');
                 if (select) {
-                    select.required = index < minGuisos;
+                    select.required = true;
                 }
             } else {
                 option.style.display = 'none';
@@ -1317,6 +1308,13 @@ document.querySelectorAll('.guiso-select').forEach(select => {
     select.addEventListener('change', bloquearGuisosRepetidos);
 });
 
+// Al cambiar la cantidad de tacos, cambia el número de guisos
+// (se registra una sola vez, no en cada clic de "Solicitar paquete")
+const selectorTacos = document.querySelector('.tacos-select');
+if (selectorTacos) {
+    selectorTacos.addEventListener('change', updateGuisosDisponibles);
+}
+
 // Validación del formulario
 const solicitudEvento = document.getElementById('solicitudEvento');
 if (solicitudEvento) {
@@ -1348,30 +1346,15 @@ if (solicitudEvento) {
             return;
         }
 
-        let minGuisos = 4;
-        let maxGuisos = 4;
-        
-        if (tacos >= 150) {
-            maxGuisos = 6;
-        } else if (tacos >= 100) {
-            maxGuisos = 5;
-        }
-        
-        // Validación según cantidad de tacos
-        if (tacos < 100 && guisosSeleccionados !== minGuisos) {
-            alert(`Debes seleccionar exactamente ${minGuisos} guisos`);
+        // Validar que se elija exactamente un guiso por cada taco por persona
+        const numGuisos = guisosRequeridos();
+        if (!numGuisos) {
+            alert('Elige la cantidad de tacos');
             return;
         }
-        
-        if (tacos >= 100) {
-            if (guisosSeleccionados < minGuisos) {
-                alert(`Debes seleccionar al menos ${minGuisos} guisos`);
-                return;
-            }
-            if (guisosSeleccionados > maxGuisos) {
-                alert(`Máximo permitido: ${maxGuisos} guisos`);
-                return;
-            }
+        if (guisosSeleccionados !== numGuisos) {
+            alert(`Debes seleccionar ${numGuisos} guisos`);
+            return;
         }
         
         // Construir mensaje
@@ -1429,8 +1412,7 @@ if (volverLink) {
 window.addEventListener('DOMContentLoaded', function() {
     const tacosSelect = document.querySelector('.tacos-select');
     if (tacosSelect && tacosSelect.value) {
-        const tacos = parseInt(tacosSelect.value) || 0;
-        updateGuisosDisponibles(tacos);
+        updateGuisosDisponibles();
     }
 });
         function enviarPedidoWhatsApp(pedido, precio) {
