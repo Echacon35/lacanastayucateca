@@ -27,7 +27,7 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## 🟠 Errores técnicos
 
-- [ ] **Icono roto en el botón "Ubicación"** — el CSS usa `'Font Awesome 5 Free'` pero se carga Font Awesome 6 (`styles.css` ~L241). Cambiar a `'Font Awesome 6 Free'`.
+- [x] **Icono roto en el botón "Ubicación"** — el CSS usa `'Font Awesome 5 Free'` pero se carga Font Awesome 6 (`styles.css` ~L241). Cambiar a `'Font Awesome 6 Free'`.
 - [ ] **`data-tacos-4` no se lee como se espera** — `dataset.tacos4` es `undefined` porque un guion seguido de número no se convierte a camelCase. Funciona por casualidad gracias al cálculo de respaldo. Renombrar a `data-tacos4` o leer `dataset['tacos-4']`.
 - [ ] **Listeners acumulados** — cada clic en "Solicitar paquete" agrega otro `change` al selector de tacos (~L1228). Registrar el listener una sola vez.
 - [ ] **Script de scroll frágil** — bloquea `overflow` del body y corrige la posición con `setTimeout`. Reemplazar por `html { scroll-behavior: smooth; }` (ya existe `scroll-margin-top`).
@@ -46,14 +46,14 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## 🔵 Ortografía y textos
 
-- [ ] "Conocenos" → "Conócenos" (~L207)
-- [ ] "menu" → "menú" (~L134)
-- [ ] "Sabado" → "Sábado" (~L1429)
-- [ ] "Pa' tu reunion" → "Pa' tu reunión" (~L443, ~L615)
-- [ ] "Alado de Lotus" → "A un lado de Lotus" (~L116)
-- [ ] Agregar "¡" en "¡Conoce nuestras promociones!" y "¡Elige un paquete para tu evento!"
-- [ ] Coma suelta en la lista de lo que incluyen los paquetes: "Cebolla con limón, , Salsa…" (~L198)
-- [ ] Frase de bienvenida sin punto: "…de Yucatán. Tenemos…" (~L65)
+- [x] "Conocenos" → "Conócenos" (~L207)
+- [x] "menu" → "menú" (~L134)
+- [x] "Sabado" → "Sábado" (~L1429)
+- [x] "Pa' tu reunion" → "Pa' tu reunión" (~L443, ~L615)
+- [x] "Alado de Lotus" → "A un lado de Lotus" (~L116)
+- [x] Agregar "¡" en "¡Conoce nuestras promociones!" y "¡Elige un paquete para tu evento!"
+- [x] Coma suelta en la lista de lo que incluyen los paquetes: "Cebolla con limón, , Salsa…" (~L198)
+- [x] Frase de bienvenida sin punto: "…de Yucatán. Tenemos…" (~L65)
 - [ ] Badges de paquetes repetidos sin orden (p. ej. el de 60 personas dice "Pa' que pruebes", igual que el de 10)
 
 ## 🟣 Privacidad
