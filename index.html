@@ -45,7 +45,7 @@
     <main class="hero-section">
  <div class="map-background">
     <iframe 
-        src="https://www.openstreetmap.org/export/embed.html?bbox=-89.648914%2C21.058045%2C-89.644114%2C21.060345&layer=mapnik&marker=21.059235%2C-89.646514"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-89.658971%2C21.078602%2C-89.654171%2C21.080902&layer=mapnik&marker=21.079752%2C-89.656571"
         class="map-iframe"
         title="Ubicación La Canasta Yucateca"
         aria-label="Mapa interactivo de la ubicación"
@@ -54,7 +54,7 @@
 </div>
 
 <small>
-    <a href="https://www.openstreetmap.org/?mlat=21.059235&mlon=-89.646514#map=19/21.05924/-89.64651" target="_blank"
+    <a href="https://www.openstreetmap.org/?mlat=21.079752&mlon=-89.656571#map=19/21.07975/-89.65657" target="_blank"
        rel="noopener">
         Ver mapa completo
     </a>
@@ -65,8 +65,8 @@
         <p class="hero-text">Bienvenido a los mejores tacos de canasta de Yucatán. Tenemos punto de venta, promociones y una variedad de paquetes para tus eventos más importantes.</p>
        
         <div class="hero-buttons">
-           <a href="#eventos" class="cta-button">Cotizar evento</a>
-            <a href="https://www.google.com/maps/place/Calle+74+%23475,+Fraccionamiento+Las+Am%C3%A9ricas,+97302+M%C3%A9rida,+Yuc./@21.0594495,-89.646046,21z/data=!4m6!3m5!1s0x8f5675b8492a4219:0x35b6684bbef6b71f!8m2!3d21.0594433!4d-89.6459089!16s%2Fg%2F11x5n3s6k3?entry=ttu&g_ep=EgoyMDI1MDQyMy4wIKXMDSoASAFQAw%3D%3D" 
+           <a href="#paquetes" class="cta-button">Cotizar evento</a>
+            <a href="https://www.google.com/maps/place/C.+100-2+142-H,+Fraccionamiento+Las+Am%C3%A9ricas+2,+97302+M%C3%A9rida,+Yucat%C3%A1n/@21.0799014,-89.6571001,19.21z/data=!4m6!3m5!1s0x8f56759b1682ebe5:0x911778db944e11e7!8m2!3d21.0797523!4d-89.6565705!16s%2Fg%2F11zcsp0zws?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D" 
    class="cta-button outline" 
    target="_blank"
    rel="noopener noreferrer">
@@ -100,7 +100,7 @@
                             </div>
                         </div>
                         <div class="promo-details">
-                            <p class="schedule">⏰ Martes a sábado 7:30 AM - 12:30 PM</p>
+                            <p class="schedule">⏰ Martes a sábado 7:30 AM - 2:00 PM</p>
                         </div>
                     </div>
                     
@@ -113,7 +113,7 @@
                         </div>
 
                         <div class="promo-details">
-                            <p class="location">📍 Calle 74 #477 entre 65 y 67<br>Fracc. Las Américas 1<br>(A un lado de Lotus Esquites)</p>
+                            <p class="location">📍 Calle 100-2 #142h entre 49d y 51a<br>Fracc. Las Américas II<br>(A una cuadra del Oxxo Monarca)</p>
                         </div>
                     </div>
                 </div>
@@ -131,7 +131,7 @@
         <h2>¡Elige un paquete para tu evento!</h2>
         
         <div class="guisos-container">
-            <h3>Puedes escoger de 4 a 6 guisos de nuestro delicioso menú</h3>
+            <h3>Escoge un guiso por cada taco por persona de tu paquete: 4, 5 o 6 guisos de nuestro delicioso menú</h3>
             
             <div class="columnas-guisos">
                 <!-- Columna 1 -->
@@ -913,7 +913,16 @@
                         <label>Nombre del solicitante</label>
                         <input type="text" name="nombre" required>
                     </div>
-                    
+
+                    <div class="input-group">
+                        <label>Teléfono (10 dígitos)</label>
+                        <input type="tel" name="telefono" required
+                               inputmode="tel" autocomplete="tel"
+                               placeholder="999 123 4567"
+                               pattern="[0-9\s\-\(\)]{10,16}"
+                               title="Escribe un teléfono de 10 dígitos">
+                    </div>
+
                     <div class="input-group">
                         <label>Fecha del evento</label>
                         <input type="date" name="fecha" required>
@@ -946,14 +955,12 @@
 
             <!-- Selección de guisos -->
             <div class="guisos-container">
-                <h3>Elige mínimo 4 guisos</h3>
+                <h3 id="titulo-guisos">Elige tus guisos</h3>
                 <div class="guisos-grid">
                     <!-- Repetir este bloque por cada guiso -->
                     <div class="guiso-option">
                         <select class="guiso-select" required>
                             <option value="">Seleccionar guiso</option>
-                            <option>Chicharrón prensado</option>
-                            <option>Pollo en mole verde</option>
                              <option>Chicharrón prensado</option>
                             <option>Frijoles con queso y longaniza</option>
                             <option>Pollo en mole verde</option>
@@ -1126,8 +1133,6 @@
                     <div class="guiso-option">
                         <select class="guiso-select" required>
                             <option value="">Seleccionar guiso</option>
-                            <option>Chicharrón prensado</option>
-                            <option>Pollo en mole verde</option>
                              <option>Chicharrón prensado</option>
                             <option>Frijoles con queso y longaniza</option>
                             <option>Pollo en mole verde</option>
@@ -1187,11 +1192,15 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
         }
         
         // Capturar datos del paquete
+        // Nota: data-tacos-4 se lee como dataset['tacos-4'] (un guion seguido de número no se convierte a camelCase)
         const paqueteData = {
             personas: parseInt(paqueteCard.dataset.personas) || 10,
-            tacos4: paqueteCard.dataset.tacos4 || (paqueteCard.dataset.personas * 4).toString(),
-            tacos5: paqueteCard.dataset.tacos5 || (paqueteCard.dataset.personas * 5).toString(),
-            tacos6: paqueteCard.dataset.tacos6 || (paqueteCard.dataset.personas * 6).toString(),
+            tacos4: paqueteCard.dataset['tacos-4'] || (paqueteCard.dataset.personas * 4).toString(),
+            tacos5: paqueteCard.dataset['tacos-5'] || (paqueteCard.dataset.personas * 5).toString(),
+            tacos6: paqueteCard.dataset['tacos-6'] || (paqueteCard.dataset.personas * 6).toString(),
+            precio4: parseInt(paqueteCard.dataset['precio-4']) || 0,
+            precio5: parseInt(paqueteCard.dataset['precio-5']) || 0,
+            precio6: parseInt(paqueteCard.dataset['precio-6']) || 0,
             tipo: tipoPaquete
         };
         
@@ -1201,6 +1210,12 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
             formularioOverlay.style.display = 'block';
         }
         
+        // No permitir fechas pasadas (se actualiza cada vez que se abre el formulario)
+        const fechaInput = document.querySelector('input[name="fecha"]');
+        if (fechaInput) {
+            fechaInput.min = fechaDeHoy();
+        }
+
         // Actualizar cantidad de personas
         const personasInput = document.querySelector('input[name="personas"]');
         if (personasInput) {
@@ -1210,23 +1225,17 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
         // Generar opciones de tacos
         const tacosSelect = document.querySelector('.tacos-select');
         if (tacosSelect) {
+            const textoPrecio = (precio) => precio ? ` — ${formatearPrecio(precio)}` : '';
             tacosSelect.innerHTML = `
                 <option value="">Seleccione cantidad...</option>
-                <option value="${paqueteData.tacos4}">${paqueteData.tacos4} tacos (4 por persona)</option>
-                <option value="${paqueteData.tacos5}">${paqueteData.tacos5} tacos (5 por persona)</option>
-                <option value="${paqueteData.tacos6}">${paqueteData.tacos6} tacos (6 por persona)</option>
+                <option value="${paqueteData.tacos4}" data-precio="${paqueteData.precio4}" data-por-persona="4">${paqueteData.tacos4} tacos (4 por persona)${textoPrecio(paqueteData.precio4)}</option>
+                <option value="${paqueteData.tacos5}" data-precio="${paqueteData.precio5}" data-por-persona="5">${paqueteData.tacos5} tacos (5 por persona)${textoPrecio(paqueteData.precio5)}</option>
+                <option value="${paqueteData.tacos6}" data-precio="${paqueteData.precio6}" data-por-persona="6">${paqueteData.tacos6} tacos (6 por persona)${textoPrecio(paqueteData.precio6)}</option>
             `;
             tacosSelect.value = paqueteData.tacos5;
-            
-            // Inicializar con la cantidad de tacos seleccionada
-            const tacosIniciales = parseInt(tacosSelect.value) || 0;
-            updateGuisosDisponibles(tacosIniciales);
-            
-            // Configurar evento de cambio
-            tacosSelect.addEventListener('change', function() {
-                const tacos = parseInt(this.value) || 0;
-                updateGuisosDisponibles(tacos);
-            });
+
+            // Mostrar los guisos que corresponden a la opción inicial
+            updateGuisosDisponibles();
         }
 
         // Guardar tipo de paquete
@@ -1237,41 +1246,53 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
     });
 });
 
-// Función para actualizar guisos disponibles
-function updateGuisosDisponibles(tacos) {
-    let minGuisos = 4;
-    let maxGuisos = 4;
-    
-    if (tacos >= 150) {
-        maxGuisos = 6;
-    } else if (tacos >= 100) {
-        maxGuisos = 5;
-    }
-    
-    // Actualizar título si existe
+// Fecha de hoy en formato AAAA-MM-DD según la hora local
+// (toISOString() usa UTC y en Mérida daría el día siguiente después de las 6 PM)
+function fechaDeHoy() {
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
+
+// Formatea un precio como "$1,700 MXN"
+function formatearPrecio(precio) {
+    return `$${precio.toLocaleString('es-MX')} MXN`;
+}
+
+// Regla del negocio: se eligen tantos guisos como tacos por persona
+// (4 tacos por persona = 4 guisos, 5 = 5 guisos, 6 = 6 guisos).
+// Devuelve 0 si todavía no se ha elegido la cantidad de tacos.
+function guisosRequeridos() {
+    const tacosSelect = document.querySelector('.tacos-select');
+    if (!tacosSelect || !tacosSelect.value) return 0;
+    const opcion = tacosSelect.options[tacosSelect.selectedIndex];
+    return parseInt(opcion.dataset.porPersona) || 0;
+}
+
+// Muestra solo los selectores de guisos que corresponden al paquete
+function updateGuisosDisponibles() {
+    const numGuisos = guisosRequeridos();
+
     const tituloGuisos = document.querySelector('#titulo-guisos');
     if (tituloGuisos) {
-        if (tacos >= 150) {
-            tituloGuisos.textContent = 'Elige mínimo 4 guisos (máximo 6)';
-        } else if (tacos >= 100) {
-            tituloGuisos.textContent = 'Elige mínimo 4 guisos (máximo 5)';
-        } else {
-            tituloGuisos.textContent = 'Elige exactamente 4 guisos';
-        }
+        tituloGuisos.textContent = numGuisos
+            ? `Elige ${numGuisos} guisos`
+            : 'Primero elige la cantidad de tacos';
     }
-    
+
     // Mostrar/ocultar opciones de guisos
     const guisoOptions = document.querySelectorAll('.guiso-option');
     guisoOptions.forEach((option, index) => {
         if (option) {
-            if (index < maxGuisos) {
+            if (index < numGuisos) {
                 option.style.display = '';
                 option.classList.remove('oculto');
-                
-                // Establecer required en los selectores de guisos
+
+                // Todos los selectores visibles son obligatorios
                 const select = option.querySelector('select');
                 if (select) {
-                    select.required = index < minGuisos;
+                    select.required = true;
                 }
             } else {
                 option.style.display = 'none';
@@ -1286,6 +1307,36 @@ function updateGuisosDisponibles(tacos) {
             }
         }
     });
+
+    // Los selectores ocultos se limpiaron: liberar sus guisos en los demás
+    bloquearGuisosRepetidos();
+}
+
+// Deshabilita en cada selector los guisos que ya se eligieron en otro,
+// para que no se pueda escoger el mismo guiso dos veces
+function bloquearGuisosRepetidos() {
+    const selects = Array.from(document.querySelectorAll('.guiso-select'));
+    selects.forEach(select => {
+        const elegidosEnOtros = selects
+            .filter(otro => otro !== select && otro.value)
+            .map(otro => otro.value);
+        Array.from(select.options).forEach(opcion => {
+            if (opcion.value) {
+                opcion.disabled = elegidosEnOtros.includes(opcion.value);
+            }
+        });
+    });
+}
+
+document.querySelectorAll('.guiso-select').forEach(select => {
+    select.addEventListener('change', bloquearGuisosRepetidos);
+});
+
+// Al cambiar la cantidad de tacos, cambia el número de guisos
+// (se registra una sola vez, no en cada clic de "Solicitar paquete")
+const selectorTacos = document.querySelector('.tacos-select');
+if (selectorTacos) {
+    selectorTacos.addEventListener('change', updateGuisosDisponibles);
 }
 
 // Validación del formulario
@@ -1297,7 +1348,22 @@ if (solicitudEvento) {
         const tipoPaquete = this.dataset.tipoPaquete || 'Tipo de paquete no especificado';
         const formData = new FormData(this);
         const tacos = parseInt(formData.get('tacos')) || 0;
-        
+
+        // Validar teléfono: 10 dígitos (se ignoran espacios, guiones y paréntesis)
+        const telefono = (formData.get('telefono') || '').replace(/\D/g, '');
+        if (telefono.length !== 10) {
+            alert('Escribe un teléfono de 10 dígitos');
+            return;
+        }
+
+        // Validar que la fecha no sea pasada (respaldo de min en el campo de fecha;
+        // las fechas AAAA-MM-DD se pueden comparar como texto)
+        const fecha = formData.get('fecha') || '';
+        if (fecha < fechaDeHoy()) {
+            alert('La fecha del evento no puede ser anterior a hoy');
+            return;
+        }
+
         // Validar guisos - solo contar los visibles con valor
         const guisoSelects = document.querySelectorAll('.guiso-select');
         const guisosSeleccionados = Array.from(guisoSelects)
@@ -1308,45 +1374,47 @@ if (solicitudEvento) {
                        parent.style.display !== 'none' && 
                        select.value.trim() !== '';
             }).length;
-        
-        let minGuisos = 4;
-        let maxGuisos = 4;
-        
-        if (tacos >= 150) {
-            maxGuisos = 6;
-        } else if (tacos >= 100) {
-            maxGuisos = 5;
-        }
-        
-        // Validación según cantidad de tacos
-        if (tacos < 100 && guisosSeleccionados !== minGuisos) {
-            alert(`Debes seleccionar exactamente ${minGuisos} guisos`);
+
+        // Validar que no haya guisos repetidos (respaldo por si el navegador
+        // no respeta las opciones deshabilitadas)
+        const valoresGuisos = Array.from(guisoSelects)
+            .map(select => select.value.trim())
+            .filter(valor => valor !== '');
+        if (new Set(valoresGuisos).size !== valoresGuisos.length) {
+            alert('No puedes elegir el mismo guiso más de una vez');
             return;
         }
-        
-        if (tacos >= 100) {
-            if (guisosSeleccionados < minGuisos) {
-                alert(`Debes seleccionar al menos ${minGuisos} guisos`);
-                return;
-            }
-            if (guisosSeleccionados > maxGuisos) {
-                alert(`Máximo permitido: ${maxGuisos} guisos`);
-                return;
-            }
+
+        // Validar que se elija exactamente un guiso por cada taco por persona
+        const numGuisos = guisosRequeridos();
+        if (!numGuisos) {
+            alert('Elige la cantidad de tacos');
+            return;
+        }
+        if (guisosSeleccionados !== numGuisos) {
+            alert(`Debes seleccionar ${numGuisos} guisos`);
+            return;
         }
         
         // Construir mensaje
         const nombre = formData.get('nombre') ? formData.get('nombre').toUpperCase() : '';
         const hora = formData.get('hora') ? formData.get('hora').replace('.', ':') : '';
-        
+
+        // Precio de la opción de tacos elegida
+        const tacosSelect = this.querySelector('.tacos-select');
+        const opcionTacos = tacosSelect ? tacosSelect.options[tacosSelect.selectedIndex] : null;
+        const precio = opcionTacos ? parseInt(opcionTacos.dataset.precio) || 0 : 0;
+
         const mensaje = 
             `*${tipoPaquete.toUpperCase()}*\n\n` +
             `👤 *Solicitante:* ${nombre}\n` +
+            `📞 *Teléfono:* ${telefono.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}\n` +
             `🗓 *Fecha:* ${formData.get('fecha') || ''}\n` +
             `⏰ *Hora:* ${hora}\n` +
             `📍 *Lugar:* ${formData.get('lugar') || ''}\n` +
             `👥 *Personas:* ${parseInt(formData.get('personas')) || 0}\n` +
             `🌮 *Tacos:* ${tacos}\n` +
+            (precio ? `💰 *Precio:* ${formatearPrecio(precio)}\n` : '') +
             `🍴 *Guisos (${guisosSeleccionados}):*\n${Array.from(guisoSelects)
                 .filter(select => {
                     const parent = select.closest('.guiso-option');
@@ -1384,8 +1452,7 @@ if (volverLink) {
 window.addEventListener('DOMContentLoaded', function() {
     const tacosSelect = document.querySelector('.tacos-select');
     if (tacosSelect && tacosSelect.value) {
-        const tacos = parseInt(tacosSelect.value) || 0;
-        updateGuisosDisponibles(tacos);
+        updateGuisosDisponibles();
     }
 });
         function enviarPedidoWhatsApp(pedido, precio) {

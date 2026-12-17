@@ -16,20 +16,20 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## 🔴 Alta prioridad
 
-- [ ] **Dirección inconsistente** — el texto dice "Calle 74 #477" (~L116) y el enlace de Google Maps apunta a "#475" (~L69). *Confirmar el número correcto.*
-- [ ] **Horario inconsistente** — la promoción dice "7:30 AM - 12:30 PM" (~L103) y el footer "7:30 AM - 2:00 PM" (~L1429). *Confirmar el horario correcto.*
-- [ ] **El precio no se envía por WhatsApp** — el mensaje del formulario de paquetes no incluye el precio, aunque está disponible en los atributos `data-precio-*` de cada tarjeta.
-- [ ] **Guisos repetidos permitidos** — se puede elegir el mismo guiso en todos los selectores. Validar que no se repitan (o deshabilitar los ya elegidos).
-- [ ] **Opciones duplicadas en los selectores** — "Chicharrón prensado" y "Pollo en mole verde" aparecen dos veces en el 1.er y 6.º selector (~L957-961 y ~L1131-1135).
-- [ ] **Reglas de guisos contradictorias** — el menú dice "de 4 a 6 guisos", pero con menos de 100 tacos se exigen exactamente 4. Además el título "Elige mínimo 4 guisos" (~L951) nunca cambia porque el código busca `#titulo-guisos`, que no existe (~L1254). *Definir la regla real con el negocio.*
-- [ ] **Formulario incompleto** — no pide teléfono del cliente y acepta fechas pasadas (falta `min` en el campo de fecha).
-- [ ] **Botón "Cotizar evento" mal dirigido** — lleva a `#eventos` (menú de guisos) en lugar de a los paquetes (~L68).
+- [x] **Dirección inconsistente** — actualizada a la nueva dirección: Calle 100-2 #142h entre 49d y 51a, Las Américas II (texto, enlace de Google Maps y mapa de fondo).
+- [x] **Horario inconsistente** — unificado a martes a sábado de 7:30 AM a 2:00 PM (promoción y footer).
+- [x] **El precio no se envía por WhatsApp** — el mensaje incluye el precio de la opción elegida y el selector de tacos muestra el precio de cada opción.
+- [x] **Guisos repetidos permitidos** — los guisos ya elegidos se deshabilitan en los demás selectores y se valida al enviar.
+- [x] **Opciones duplicadas en los selectores** — "Chicharrón prensado" y "Pollo en mole verde" aparecen dos veces en el 1.er y 6.º selector (~L957-961 y ~L1131-1135).
+- [x] **Reglas de guisos contradictorias** — regla definida: tantos guisos como tacos por persona (4, 5 o 6). El formulario muestra y exige exactamente ese número, y el título se actualiza.
+- [x] **Formulario incompleto** — se agregó el teléfono del cliente (10 dígitos, validado e incluido en el mensaje) y la fecha no acepta días anteriores a hoy.
+- [x] **Botón "Cotizar evento" mal dirigido** — ahora lleva a `#paquetes` (Charolas para llevar).
 
 ## 🟠 Errores técnicos
 
 - [x] **Icono roto en el botón "Ubicación"** — el CSS usa `'Font Awesome 5 Free'` pero se carga Font Awesome 6 (`styles.css` ~L241). Cambiar a `'Font Awesome 6 Free'`.
-- [ ] **`data-tacos-4` no se lee como se espera** — `dataset.tacos4` es `undefined` porque un guion seguido de número no se convierte a camelCase. Funciona por casualidad gracias al cálculo de respaldo. Renombrar a `data-tacos4` o leer `dataset['tacos-4']`.
-- [ ] **Listeners acumulados** — cada clic en "Solicitar paquete" agrega otro `change` al selector de tacos (~L1228). Registrar el listener una sola vez.
+- [x] **`data-tacos-4` no se lee como se espera** — `dataset.tacos4` es `undefined` porque un guion seguido de número no se convierte a camelCase. Funciona por casualidad gracias al cálculo de respaldo. Renombrar a `data-tacos4` o leer `dataset['tacos-4']`.
+- [x] **Listeners acumulados** — cada clic en "Solicitar paquete" agrega otro `change` al selector de tacos (~L1228). Registrar el listener una sola vez.
 - [ ] **Script de scroll frágil** — bloquea `overflow` del body y corrige la posición con `setTimeout`. Reemplazar por `html { scroll-behavior: smooth; }` (ya existe `scroll-margin-top`).
 - [ ] **Menú desbordado en celular** — la barra mide 80px fijos, pero en pantallas pequeñas su contenido se apila y no cabe.
 - [ ] **El mapa atrapa el scroll en celular** — el iframe del fondo del hero recibe los gestos táctiles.
