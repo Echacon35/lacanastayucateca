@@ -16,7 +16,7 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## 🔴 Alta prioridad
 
-- [ ] **Dirección inconsistente** — el texto dice "Calle 74 #477" (~L116) y el enlace de Google Maps apunta a "#475" (~L69). *Confirmar el número correcto.*
+- [x] **Dirección inconsistente** — actualizada a la nueva dirección: Calle 100-2 #142h entre 49d y 51a, Las Américas II (texto, enlace de Google Maps y mapa de fondo).
 - [ ] **Horario inconsistente** — la promoción dice "7:30 AM - 12:30 PM" (~L103) y el footer "7:30 AM - 2:00 PM" (~L1429). *Confirmar el horario correcto.*
 - [ ] **El precio no se envía por WhatsApp** — el mensaje del formulario de paquetes no incluye el precio, aunque está disponible en los atributos `data-precio-*` de cada tarjeta.
 - [ ] **Guisos repetidos permitidos** — se puede elegir el mismo guiso en todos los selectores. Validar que no se repitan (o deshabilitar los ya elegidos).
