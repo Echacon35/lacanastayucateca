@@ -1187,11 +1187,15 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
         }
         
         // Capturar datos del paquete
+        // Nota: data-tacos-4 se lee como dataset['tacos-4'] (un guion seguido de número no se convierte a camelCase)
         const paqueteData = {
             personas: parseInt(paqueteCard.dataset.personas) || 10,
-            tacos4: paqueteCard.dataset.tacos4 || (paqueteCard.dataset.personas * 4).toString(),
-            tacos5: paqueteCard.dataset.tacos5 || (paqueteCard.dataset.personas * 5).toString(),
-            tacos6: paqueteCard.dataset.tacos6 || (paqueteCard.dataset.personas * 6).toString(),
+            tacos4: paqueteCard.dataset['tacos-4'] || (paqueteCard.dataset.personas * 4).toString(),
+            tacos5: paqueteCard.dataset['tacos-5'] || (paqueteCard.dataset.personas * 5).toString(),
+            tacos6: paqueteCard.dataset['tacos-6'] || (paqueteCard.dataset.personas * 6).toString(),
+            precio4: parseInt(paqueteCard.dataset['precio-4']) || 0,
+            precio5: parseInt(paqueteCard.dataset['precio-5']) || 0,
+            precio6: parseInt(paqueteCard.dataset['precio-6']) || 0,
             tipo: tipoPaquete
         };
         
@@ -1210,11 +1214,12 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
         // Generar opciones de tacos
         const tacosSelect = document.querySelector('.tacos-select');
         if (tacosSelect) {
+            const textoPrecio = (precio) => precio ? ` — ${formatearPrecio(precio)}` : '';
             tacosSelect.innerHTML = `
                 <option value="">Seleccione cantidad...</option>
-                <option value="${paqueteData.tacos4}">${paqueteData.tacos4} tacos (4 por persona)</option>
-                <option value="${paqueteData.tacos5}">${paqueteData.tacos5} tacos (5 por persona)</option>
-                <option value="${paqueteData.tacos6}">${paqueteData.tacos6} tacos (6 por persona)</option>
+                <option value="${paqueteData.tacos4}" data-precio="${paqueteData.precio4}">${paqueteData.tacos4} tacos (4 por persona)${textoPrecio(paqueteData.precio4)}</option>
+                <option value="${paqueteData.tacos5}" data-precio="${paqueteData.precio5}">${paqueteData.tacos5} tacos (5 por persona)${textoPrecio(paqueteData.precio5)}</option>
+                <option value="${paqueteData.tacos6}" data-precio="${paqueteData.precio6}">${paqueteData.tacos6} tacos (6 por persona)${textoPrecio(paqueteData.precio6)}</option>
             `;
             tacosSelect.value = paqueteData.tacos5;
             
@@ -1236,6 +1241,11 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
         }
     });
 });
+
+// Formatea un precio como "$1,700 MXN"
+function formatearPrecio(precio) {
+    return `$${precio.toLocaleString('es-MX')} MXN`;
+}
 
 // Función para actualizar guisos disponibles
 function updateGuisosDisponibles(tacos) {
@@ -1338,7 +1348,12 @@ if (solicitudEvento) {
         // Construir mensaje
         const nombre = formData.get('nombre') ? formData.get('nombre').toUpperCase() : '';
         const hora = formData.get('hora') ? formData.get('hora').replace('.', ':') : '';
-        
+
+        // Precio de la opción de tacos elegida
+        const tacosSelect = this.querySelector('.tacos-select');
+        const opcionTacos = tacosSelect ? tacosSelect.options[tacosSelect.selectedIndex] : null;
+        const precio = opcionTacos ? parseInt(opcionTacos.dataset.precio) || 0 : 0;
+
         const mensaje = 
             `*${tipoPaquete.toUpperCase()}*\n\n` +
             `👤 *Solicitante:* ${nombre}\n` +
@@ -1347,6 +1362,7 @@ if (solicitudEvento) {
             `📍 *Lugar:* ${formData.get('lugar') || ''}\n` +
             `👥 *Personas:* ${parseInt(formData.get('personas')) || 0}\n` +
             `🌮 *Tacos:* ${tacos}\n` +
+            (precio ? `💰 *Precio:* ${formatearPrecio(precio)}\n` : '') +
             `🍴 *Guisos (${guisosSeleccionados}):*\n${Array.from(guisoSelects)
                 .filter(select => {
                     const parent = select.closest('.guiso-option');
