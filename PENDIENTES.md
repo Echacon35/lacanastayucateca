@@ -31,7 +31,7 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 - [x] **`data-tacos-4` no se lee como se espera** — `dataset.tacos4` es `undefined` porque un guion seguido de número no se convierte a camelCase. Funciona por casualidad gracias al cálculo de respaldo. Renombrar a `data-tacos4` o leer `dataset['tacos-4']`.
 - [x] **Listeners acumulados** — cada clic en "Solicitar paquete" agrega otro `change` al selector de tacos (~L1228). Registrar el listener una sola vez.
 - [ ] **Script de scroll frágil** — bloquea `overflow` del body y corrige la posición con `setTimeout`. Reemplazar por `html { scroll-behavior: smooth; }` (ya existe `scroll-margin-top`).
-- [ ] **Menú desbordado en celular** — la barra mide 80px fijos, pero en pantallas pequeñas su contenido se apila y no cabe.
+- [x] **Menú desbordado en celular** — en celular el menú se abre con un botón ☰ y se despliega debajo de la barra.
 - [ ] **El mapa atrapa el scroll en celular** — el iframe del fondo del hero recibe los gestos táctiles.
 - [ ] **Modal del formulario** — no se cierra con Esc, la página de atrás sigue haciendo scroll y no se limpian los datos del paquete anterior.
 - [x] **Año del copyright fijo** — el año del copyright está escrito como "2025"; calcularlo con JavaScript.

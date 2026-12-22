@@ -317,15 +317,6 @@ body {
     font-size: 0.95em;
 }
 
-.schedule::before, .location::before {
-    content: '';
-    display: block;
-    width: 30px;
-    height: 2px;
-    background: #ffb9b8;
-    margin-bottom: 15px;
-}
-
 .promo-image {
     position: sticky;
     top: 100px;
@@ -439,16 +430,61 @@ body {
     border-radius: 10px;
 }
 
+/* Botón de menú (☰): oculto en pantallas grandes */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: #000000;
+    cursor: pointer;
+    padding: 8px 12px;
+    line-height: 1;
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid #ff5a5f;
+    outline-offset: 2px;
+}
+
 @media (max-width: 768px) {
     .main-nav {
         padding: 15px 20px;
     }
-    
-    .nav-right {
-        flex-direction: column;
-        gap: 20px;
+
+    .menu-toggle {
+        display: block;
     }
-    
+
+    /* El menú se despliega debajo de la barra al tocar ☰ */
+    .nav-right {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        background: #ffffff;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-nav.menu-abierto .nav-right {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 1.1rem;
+    }
+
     .promo-container,
     .columnas-guisos,
     .columnas-vegetarianas {

@@ -71,8 +71,16 @@
                  height="150">
         </a>
     </div>
-    
-    <div class="nav-right">
+
+    <!-- Botón de menú: solo visible en celular -->
+    <button type="button" class="menu-toggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="menu-principal">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <div class="nav-right" id="menu-principal">
         <ul class="nav-links">
             <li><a href="#promociones">Promociones</a></li>
             <li><a href="#eventos">Eventos</a></li>
@@ -1605,6 +1613,39 @@ window.addEventListener('DOMContentLoaded', function() {
 </div>
 </footer>
 <script>
+// Menú desplegable en celular (botón ☰)
+const navPrincipal = document.querySelector('.main-nav');
+const botonMenu = document.querySelector('.menu-toggle');
+if (navPrincipal && botonMenu) {
+    const iconoMenu = botonMenu.querySelector('i');
+
+    const cambiarMenu = (abrir) => {
+        navPrincipal.classList.toggle('menu-abierto', abrir);
+        botonMenu.setAttribute('aria-expanded', abrir);
+        botonMenu.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+        if (iconoMenu) {
+            iconoMenu.className = abrir ? 'fas fa-times' : 'fas fa-bars';
+        }
+    };
+
+    botonMenu.addEventListener('click', () => {
+        cambiarMenu(!navPrincipal.classList.contains('menu-abierto'));
+    });
+
+    // Cerrar al elegir una sección o una red social
+    navPrincipal.querySelectorAll('.nav-right a').forEach(enlace => {
+        enlace.addEventListener('click', () => cambiarMenu(false));
+    });
+
+    // Cerrar con la tecla Esc
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navPrincipal.classList.contains('menu-abierto')) {
+            cambiarMenu(false);
+            botonMenu.focus();
+        }
+    });
+}
+
 // Año actual en el copyright del footer
 const anioActual = document.getElementById('anio-actual');
 if (anioActual) {
