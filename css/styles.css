@@ -5,12 +5,29 @@
     box-sizing: border-box;
 }
 
+/* Desplazamiento suave al usar los enlaces del menú */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Sin animación para quien la desactivó en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 body {
     font-family: Arial, sans-serif;
     line-height: 1.4;
     color: #000000;
     background: #ffffff;
     padding-top: 80px;
+}
+
+/* La página de atrás no se mueve mientras el formulario está abierto */
+body.sin-scroll {
+    overflow: hidden;
 }
 
 .main-nav {
@@ -133,6 +150,15 @@ body {
     border: 1px solid #ffb9b8;
     border-radius: 10px;
      pointer-events: auto;
+}
+
+/* En pantallas táctiles el mapa de fondo no recibe gestos, para que
+   el dedo desplace la página y no el mapa. Para ver el mapa completo
+   están el botón "Ubicación" y el enlace "Ver mapa completo". */
+@media (pointer: coarse) {
+    .map-iframe {
+        pointer-events: none;
+    }
 }
 
 .hero-content {
@@ -761,7 +787,7 @@ body {
     z-index: 2; 
 }
 #promociones, #eventos, #paquetes, #paquetes-servicio {
-    scroll-margin-top: 80px; /* Altura de tu barra de navegación */
+    scroll-margin-top: 90px; /* Altura de la barra de navegación (80px) + 10px de margen */
     position: relative;
 }
 /* Galería */
@@ -958,6 +984,12 @@ input[type="number"][readonly] {
     padding: 1.5rem;
     max-height: 90vh;
     overflow-y: auto;
+    overscroll-behavior: contain; /* El scroll no pasa a la página de atrás */
+}
+
+/* El formulario recibe el foco al abrirse; no mostrar contorno por eso */
+.formulario-evento:focus {
+    outline: none;
 }
 
 .form-grid {

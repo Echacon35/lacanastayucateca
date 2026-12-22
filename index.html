@@ -968,10 +968,10 @@
 </section>
     
     <div class="formulario-overlay" id="formOverlay">
-    <div class="formulario-evento">
+    <div class="formulario-evento" role="dialog" aria-modal="true" aria-labelledby="titulo-formulario" tabindex="-1">
         <div class="form-header">
             <a href="#" class="volver-link">← Volver</a>
-            <h2>Compártenos la información de tu evento</h2>
+            <h2 id="titulo-formulario">Compártenos la información de tu evento</h2>
         </div>
 
         <form id="solicitudEvento">
@@ -1273,12 +1273,9 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
             tipo: tipoPaquete
         };
         
-        // Mostrar formulario
-        const formularioOverlay = document.getElementById('formOverlay');
-        if (formularioOverlay) {
-            formularioOverlay.style.display = 'block';
-        }
-        
+        // Mostrar formulario limpio (sin los datos del paquete anterior)
+        abrirFormulario(e.currentTarget);
+
         // No permitir fechas pasadas (se actualiza cada vez que se abre el formulario)
         const fechaInput = document.querySelector('input[name="fecha"]');
         if (fechaInput) {
@@ -1497,25 +1494,76 @@ if (solicitudEvento) {
         
         const enlace = `https://wa.me/529992787091?text=${encodeURIComponent(mensaje)}`;
         window.open(enlace, '_blank');
-        
-        const formOverlay = document.getElementById('formOverlay');
-        if (formOverlay) {
-            formOverlay.style.display = 'none';
-        }
+
+        cerrarFormulario();
     });
 }
 
-// Botón para volver
+// Abrir y cerrar el formulario de paquetes
+let botonQueAbrioFormulario = null;
+
+function abrirFormulario(boton) {
+    const overlay = document.getElementById('formOverlay');
+    const formulario = document.getElementById('solicitudEvento');
+    if (!overlay) return;
+
+    // Limpiar los datos que haya dejado otro paquete
+    if (formulario) {
+        formulario.reset();
+    }
+
+    botonQueAbrioFormulario = boton || null;
+    overlay.style.display = 'block';
+    document.body.classList.add('sin-scroll');
+
+    // Empezar desde arriba y mover el foco a la ventana del formulario
+    // (no al primer campo, para no abrir el teclado del celular de golpe)
+    const ventana = overlay.querySelector('.formulario-evento');
+    if (ventana) {
+        ventana.scrollTop = 0;
+        ventana.focus();
+    }
+}
+
+function cerrarFormulario() {
+    const overlay = document.getElementById('formOverlay');
+    if (!overlay || overlay.style.display !== 'block') return;
+
+    overlay.style.display = 'none';
+    document.body.classList.remove('sin-scroll');
+
+    // Regresar el foco al botón "Solicitar paquete" que lo abrió
+    if (botonQueAbrioFormulario) {
+        botonQueAbrioFormulario.focus();
+        botonQueAbrioFormulario = null;
+    }
+}
+
+// Cerrar con "← Volver"
 const volverLink = document.querySelector('.volver-link');
 if (volverLink) {
     volverLink.addEventListener('click', function(e) {
         e.preventDefault();
-        const formOverlay = document.getElementById('formOverlay');
-        if (formOverlay) {
-            formOverlay.style.display = 'none';
+        cerrarFormulario();
+    });
+}
+
+// Cerrar al tocar fuera del formulario (en el fondo oscuro)
+const fondoFormulario = document.getElementById('formOverlay');
+if (fondoFormulario) {
+    fondoFormulario.addEventListener('click', function(e) {
+        if (e.target === fondoFormulario) {
+            cerrarFormulario();
         }
     });
 }
+
+// Cerrar con la tecla Esc
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        cerrarFormulario();
+    }
+});
 
 // Inicializar al cargar la página
 window.addEventListener('DOMContentLoaded', function() {
@@ -1651,55 +1699,6 @@ const anioActual = document.getElementById('anio-actual');
 if (anioActual) {
     anioActual.textContent = new Date().getFullYear();
 }
-
-document.addEventListener('DOMContentLoaded', function() {
-    const navLinks = document.querySelectorAll('a[href^="#"]');
-    const mainNav = document.querySelector('.main-nav');
-    const navHeight = mainNav ? mainNav.offsetHeight : 80;
-    
-    // Prevenir cualquier comportamiento predeterminado de desplazamiento
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); 
-            
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (!targetElement) return;
-            
-            // Desactivar temporalmente cualquier transición en la página
-            document.body.style.overflow = 'hidden';
-            
-            // Calcular posición con compensación
-            const elementTop = targetElement.getBoundingClientRect().top;
-            const offsetTop = elementTop + window.pageYOffset - navHeight - 10; // 10px extra de margen
-            
-            // Hacer el scroll de manera forzada
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'auto' // Usar 'auto' en lugar de 'smooth' para evitar interrupciones
-            });
-            
-            // Pequeño retraso y luego restaurar overflow
-            setTimeout(() => {
-                document.body.style.overflow = '';
-                
-                // Doble verificación de la posición
-                const newElementTop = targetElement.getBoundingClientRect().top;
-                if (Math.abs(newElementTop - navHeight) > 5) {
-                    window.scrollTo({
-                        top: window.pageYOffset + newElementTop - navHeight - 10,
-                        behavior: 'auto'
-                    });
-                }
-            }, 50);
-            
-            history.pushState(null, null, targetId);
-        });
-    });
-});
 </script>
 </body>
 </html>
