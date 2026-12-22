@@ -34,15 +34,15 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 - [ ] **Menú desbordado en celular** — la barra mide 80px fijos, pero en pantallas pequeñas su contenido se apila y no cabe.
 - [ ] **El mapa atrapa el scroll en celular** — el iframe del fondo del hero recibe los gestos táctiles.
 - [ ] **Modal del formulario** — no se cierra con Esc, la página de atrás sigue haciendo scroll y no se limpian los datos del paquete anterior.
-- [ ] **Año del copyright fijo** — el año del copyright está escrito como "2025"; calcularlo con JavaScript.
+- [x] **Año del copyright fijo** — el año del copyright está escrito como "2025"; calcularlo con JavaScript.
 
 ## 🟡 Accesibilidad
 
 - [ ] **Contraste bajo** — rosa `#ffb9b8` con texto blanco y precios rosas sobre blanco (≈1.7:1; mínimo recomendado 4.5:1). Oscurecer el tono.
-- [ ] **Iconos de redes sin `aria-label`** — en el menú y en el footer.
-- [ ] **Promociones no accesibles con teclado** — son `div` con `onclick`; cambiarlas a `<button>`.
-- [ ] **Etiquetas del formulario sin vincular** — agregar `for`/`id` a cada `label` e `input`.
-- [ ] **Logo con `href="javascript:void(0)"`** (~L14) — cambiar a `href="#"`.
+- [x] **Iconos de redes sin `aria-label`** — en el menú y en el footer.
+- [x] **Promociones no accesibles con teclado** — son `div` con `onclick`; cambiarlas a `<button>`.
+- [x] **Etiquetas del formulario sin vincular** — agregar `for`/`id` a cada `label` e `input`.
+- [x] **Logo con `href="javascript:void(0)"`** — ahora enlaza a `#inicio`.
 
 ## 🔵 Ortografía y textos
 
@@ -66,7 +66,7 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 - [ ] **HTML duplicado** — las 18 tarjetas de paquetes y las 6 listas de ~30 guisos están escritas a mano (≈70 KB). Generarlas con JavaScript desde un solo arreglo de datos.
 - [ ] **CSS repetido** — `.cta-button`, `.formulario-evento`, `.guiso-select` y `.map-iframe` se definen 2 o 3 veces con valores distintos. Unificar.
 - [ ] **CSS sin usar** — `.promo-image`, `.radio-group`, `.radio-option`, `.promo-container`, `.guisos-grid[data-columnas]`.
-- [ ] **Clase con errata** — `.desarroador` en CSS (~L1071) no coincide con `desarrolador` en HTML; el estilo nunca se aplica. Corregir ambas a `desarrollador`.
+- [x] **Clase con errata** — `.desarroador` en CSS (~L1071) no coincide con `desarrolador` en HTML; el estilo nunca se aplica. Corregir ambas a `desarrollador`.
 - [ ] **JavaScript en medio del HTML** — mover los dos bloques `<script>` a `js/main.js`.
 - [ ] **Imágenes pesadas** — p. ej. `gallery4.jpg` 225 KB. Convertir a WebP/AVIF, agregar `loading="lazy"`, `width` y `height`.
 - [ ] **Imágenes sin usar** — `img/img1.jpg` y `img/IMG-20230419-WA0026_...avif`.
@@ -74,8 +74,8 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## 🌐 SEO y presentación
 
-- [ ] Agregar `<meta name="description">`.
-- [ ] Agregar etiquetas Open Graph (vista previa al compartir en WhatsApp/Facebook).
-- [ ] Agregar favicon.
-- [ ] Agregar datos estructurados `LocalBusiness` (JSON-LD) para búsquedas locales en Mérida.
-- [ ] Agregar en el menú enlaces a "Charolas" y "Paquetes con servicio".
+- [x] Agregar `<meta name="description">`.
+- [x] Agregar etiquetas Open Graph (vista previa al compartir en WhatsApp/Facebook).
+- [x] Agregar favicon.
+- [x] Agregar datos estructurados `LocalBusiness` (JSON-LD) para búsquedas locales en Mérida.
+- [x] Agregar en el menú enlaces a "Charolas" y "Paquetes con servicio".

@@ -54,7 +54,7 @@ body {
 .logo-link:hover {
     transform: none !important;
     opacity: 1 !important;
-    cursor: default;
+    cursor: pointer;
 }
 .nav-right {
     display: flex;
@@ -280,6 +280,15 @@ body {
     align-items: center;
     padding: 15px;
     border-bottom: 2px dashed #ffe0e0;
+    /* Quitar el estilo propio de <button> para que se vea igual que antes */
+    width: 100%;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
 }
 
 .combo-price {
@@ -371,8 +380,15 @@ body {
     transform: translateX(5px);
 }
 
-.combo-option:hover::after {
+.combo-option:hover::after,
+.combo-option:focus-visible::after {
     opacity: 1;
+}
+
+/* Contorno visible al navegar con teclado */
+.combo-option:focus-visible {
+    outline: 2px solid #ff5a5f;
+    outline-offset: 2px;
 }
 
 .menu-eventos {
@@ -1068,7 +1084,7 @@ input[type="number"][readonly] {
     }
 }
 
-.desarroador {
+.desarrollador {
     font-size: 1.2rem;
     margin-bottom: 25px;
     padding-bottom: 10px;
