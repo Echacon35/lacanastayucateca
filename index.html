@@ -4,6 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Canasta Yucateca</title>
+    <meta name="description" content="Tacos de canasta en Mérida, Yucatán. Promociones personales y familiares, charolas para llevar y paquetes con servicio para tus eventos. Pide por WhatsApp.">
+    <link rel="canonical" href="https://echacon35.github.io/lacanastayucateca/">
+    <link rel="icon" type="image/avif" href="img/logo.avif">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="La Canasta Yucateca">
+    <meta property="og:title" content="La Canasta Yucateca | Tacos de canasta en Mérida">
+    <meta property="og:description" content="Promociones, charolas para llevar y paquetes con servicio para tus eventos. Pide por WhatsApp.">
+    <meta property="og:url" content="https://echacon35.github.io/lacanastayucateca/">
+    <meta property="og:image" content="https://echacon35.github.io/lacanastayucateca/img/img3.jpeg">
+    <meta property="og:image:alt" content="Tacos de canasta de La Canasta Yucateca">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Datos del negocio para buscadores (Google, mapas, búsquedas locales) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "La Canasta Yucateca",
+        "description": "Tacos de canasta en Mérida, Yucatán. Promociones, charolas para llevar y paquetes con servicio para eventos.",
+        "url": "https://echacon35.github.io/lacanastayucateca/",
+        "image": "https://echacon35.github.io/lacanastayucateca/img/img3.jpeg",
+        "telephone": "+52 999 278 7091",
+        "servesCuisine": ["Mexicana", "Tacos de canasta"],
+        "priceRange": "$",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Calle 100-2 #142H entre 49D y 51A, Fracc. Las Américas II",
+            "addressLocality": "Mérida",
+            "addressRegion": "Yucatán",
+            "postalCode": "97302",
+            "addressCountry": "MX"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.079752,
+            "longitude": -89.656571
+        },
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "07:30",
+            "closes": "14:00"
+        }],
+        "sameAs": [
+            "https://www.instagram.com/lacanastayucateca",
+            "https://www.facebook.com/people/Tacos-de-canasta-La-canasta-Yucateca/100085831440625/"
+        ]
+    }
+    </script>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -11,7 +63,7 @@
  
 <nav class="main-nav">
     <div class="nav-left">
-        <a href="javascript:void(0);" class="logo-link" aria-label="Página de inicio">
+        <a href="#inicio" class="logo-link" aria-label="Ir al inicio">
             <img src="img/logo.avif" 
                  alt="Logo La Canasta Yucateca" 
                  class="logo-img"
@@ -19,30 +71,47 @@
                  height="150">
         </a>
     </div>
-    
-    <div class="nav-right">
+
+    <!-- Botón de menú: solo visible en celular -->
+    <button type="button" class="menu-toggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="menu-principal">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <div class="nav-right" id="menu-principal">
         <ul class="nav-links">
             <li><a href="#promociones">Promociones</a></li>
             <li><a href="#eventos">Eventos</a></li>
+            <li><a href="#paquetes">Charolas</a></li>
+            <li><a href="#paquetes-servicio">Paquetes con servicio</a></li>
         </ul>
         <div class="social-icons">
-    <a href="https://www.instagram.com/lacanastayucateca?utm_source=qr&igsh=bXQyaXd2NzY4ZXBx" 
-       target="_blank" 
-       rel="noopener noreferrer">
-        <i class="fab fa-instagram"></i>
+    <a href="https://www.instagram.com/lacanastayucateca?utm_source=qr&igsh=bXQyaXd2NzY4ZXBx"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Instagram de La Canasta Yucateca">
+        <i class="fab fa-instagram" aria-hidden="true"></i>
     </a>
-    <a href="https://www.facebook.com/people/Tacos-de-canasta-La-canasta-Yucateca/100085831440625/?rdid=UbV5nYDjOAEP7qJB&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17iVfUzuz7%2F" 
-       target="_blank" 
-       rel="noopener noreferrer">
-        <i class="fab fa-facebook-f"></i>
+    <a href="https://www.facebook.com/people/Tacos-de-canasta-La-canasta-Yucateca/100085831440625/?rdid=UbV5nYDjOAEP7qJB&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17iVfUzuz7%2F"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Facebook de La Canasta Yucateca">
+        <i class="fab fa-facebook-f" aria-hidden="true"></i>
     </a>
-    <a href="https://wa.me/529992787091?text="><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/529992787091"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Escríbenos por WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
 </div>
     </div>
     </nav>
 
     <!-- Hero -->
-    <main class="hero-section">
+    <main class="hero-section" id="inicio">
  <div class="map-background">
     <iframe 
         src="https://www.openstreetmap.org/export/embed.html?bbox=-89.658971%2C21.078602%2C-89.654171%2C21.080902&layer=mapnik&marker=21.079752%2C-89.656571"
@@ -87,17 +156,17 @@
                     <div class="text-content">
                         <h3>PROMOCIÓN PERSONAL</h3>
                         <div class="promo-combo">
-                           <div class="combo-option" 
-                            onclick="enviarPedidoWhatsApp('4 tacos + 1 Coca-Cola', 88)">
-                               <p>4 tacos + 1 Coca-Cola</p>
-                            <span class="combo-price">$88.00</span>
-                            </div>
+                            <button type="button" class="combo-option"
+                                    onclick="enviarPedidoWhatsApp('4 tacos + 1 Coca-Cola', 88)">
+                                <span class="combo-nombre">4 tacos + 1 Coca-Cola</span>
+                                <span class="combo-price">$88.00</span>
+                            </button>
 
-                            <div class="combo-option" 
-                                 onclick="enviarPedidoWhatsApp('4 tacos + 1 Agua', 78)">
-                                <p>4 tacos + 1 Agua</p>
+                            <button type="button" class="combo-option"
+                                    onclick="enviarPedidoWhatsApp('4 tacos + 1 Agua', 78)">
+                                <span class="combo-nombre">4 tacos + 1 Agua</span>
                                 <span class="combo-price">$78.00</span>
-                            </div>
+                            </button>
                         </div>
                         <div class="promo-details">
                             <p class="schedule">⏰ Martes a sábado 7:30 AM - 2:00 PM</p>
@@ -106,11 +175,11 @@
                     
                     <div class="text-content family-promo">
                         <h3>PROMOCIÓN FAMILIAR</h3>
-                       <div class="combo-option big-combo" 
-                            onclick="enviarPedidoWhatsApp('20 tacos + 4 aguas', 380)">
-                        <p>20 tacos + 4 aguas</p>
-                           <span class="combo-price">$380.00</span>
-                        </div>
+                        <button type="button" class="combo-option big-combo"
+                                onclick="enviarPedidoWhatsApp('20 tacos + 4 aguas', 380)">
+                            <span class="combo-nombre">20 tacos + 4 aguas</span>
+                            <span class="combo-price">$380.00</span>
+                        </button>
 
                         <div class="promo-details">
                             <p class="location">📍 Calle 100-2 #142h entre 49d y 51a<br>Fracc. Las Américas II<br>(A una cuadra del Oxxo Monarca)</p>
@@ -273,7 +342,7 @@
                  data-precio-6="2040">
                 <div class="cabecera-paquete">
                     <h3>20 personas</h3>
-                    <span class="badge">Pa' tu reunión</span>
+                    <span class="badge">Pa' que pruebes</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -306,7 +375,7 @@
                  data-precio-6="3060">
                 <div class="cabecera-paquete">
                     <h3>30 personas</h3>
-                    <span class="badge">Pa' que convivas</span>
+                    <span class="badge">Pa' tu reunión</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -339,7 +408,7 @@
                  data-precio-6="4080">
                 <div class="cabecera-paquete">
                     <h3>40 personas</h3>
-                    <span class="badge">Pa' que festejes</span>
+                    <span class="badge">Pa' tu reunión</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -372,7 +441,7 @@
                  data-precio-6="5100">
                 <div class="cabecera-paquete">
                     <h3>50 personas</h3>
-                    <span class="badge">Pa' que te enfiestes</span>
+                    <span class="badge">Pa' que convivas</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -405,7 +474,7 @@
                  data-precio-6="6120">
                 <div class="cabecera-paquete">
                     <h3>60 personas</h3>
-                    <span class="badge">Pa' que pruebes</span>
+                    <span class="badge">Pa' que convivas</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -438,7 +507,7 @@
                  data-precio-6="7140">
                 <div class="cabecera-paquete">
                     <h3>70 personas</h3>
-                    <span class="badge">Pa' tu reunión</span>
+                    <span class="badge">Pa' que festejes</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -471,7 +540,7 @@
                  data-precio-6="8160">
                 <div class="cabecera-paquete">
                     <h3>80 personas</h3>
-                    <span class="badge">Pa' que convivas</span>
+                    <span class="badge">Pa' que festejes</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -503,7 +572,7 @@
                  data-precio-6="9180">
                 <div class="cabecera-paquete">
                     <h3>90 personas</h3>
-                    <span class="badge">Pa' que festejes</span>
+                    <span class="badge">Pa' que te enfiestes</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -644,7 +713,7 @@
                 <div class="cabecera-paquete" 
                      >
                     <h3>40 personas</h3>
-                    <span class="badge">Pa' que convivas</span>
+                    <span class="badge">Pa' tu reunión</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -677,7 +746,7 @@
                  data-precio-6="5700">
                 <div class="cabecera-paquete">
                     <h3>50 personas</h3>
-                    <span class="badge">Pa' que festejes</span>
+                    <span class="badge">Pa' que convivas</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -710,7 +779,7 @@
                  data-precio-6="6840">
                 <div class="cabecera-paquete">
                     <h3>60 personas</h3>
-                    <span class="badge">Pa' que te enfiestes</span>
+                    <span class="badge">Pa' que convivas</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -743,7 +812,7 @@
                  data-precio-6="7980">
                 <div class="cabecera-paquete">
                     <h3>70 personas</h3>
-                    <span class="badge">Pa' que pruebes</span>
+                    <span class="badge">Pa' que festejes</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -776,7 +845,7 @@
                  data-precio-6="9120">
                 <div class="cabecera-paquete">
                     <h3>80 personas</h3>
-                    <span class="badge">Pa' tu reunión</span>
+                    <span class="badge">Pa' que festejes</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -809,7 +878,7 @@
                  data-precio-6="10260">
                 <div class="cabecera-paquete">
                     <h3>90 personas</h3>
-                    <span class="badge">Pa' que convivas</span>
+                    <span class="badge">Pa' que te enfiestes</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -841,7 +910,7 @@
                  data-precio-6="11400">
                 <div class="cabecera-paquete">
                     <h3>100 personas</h3>
-                    <span class="badge">Pa' que festejes</span>
+                    <span class="badge">Pa' que te enfiestes</span>
                 </div>
                 <div class="especificaciones">
                     <div class="item-especificacion">
@@ -899,10 +968,10 @@
 </section>
     
     <div class="formulario-overlay" id="formOverlay">
-    <div class="formulario-evento">
+    <div class="formulario-evento" role="dialog" aria-modal="true" aria-labelledby="titulo-formulario" tabindex="-1">
         <div class="form-header">
             <a href="#" class="volver-link">← Volver</a>
-            <h2>Compártenos la información de tu evento</h2>
+            <h2 id="titulo-formulario">Compártenos la información de tu evento</h2>
         </div>
 
         <form id="solicitudEvento">
@@ -910,13 +979,13 @@
                 <!-- Columna Izquierda -->
                 <div class="form-column">
                     <div class="input-group">
-                        <label>Nombre del solicitante</label>
-                        <input type="text" name="nombre" required>
+                        <label for="campo-nombre">Nombre del solicitante</label>
+                        <input type="text" id="campo-nombre" name="nombre" required>
                     </div>
 
                     <div class="input-group">
-                        <label>Teléfono (10 dígitos)</label>
-                        <input type="tel" name="telefono" required
+                        <label for="campo-telefono">Teléfono (10 dígitos)</label>
+                        <input type="tel" id="campo-telefono" name="telefono" required
                                inputmode="tel" autocomplete="tel"
                                placeholder="999 123 4567"
                                pattern="[0-9\s\-\(\)]{10,16}"
@@ -924,31 +993,31 @@
                     </div>
 
                     <div class="input-group">
-                        <label>Fecha del evento</label>
-                        <input type="date" name="fecha" required>
+                        <label for="campo-fecha">Fecha del evento</label>
+                        <input type="date" id="campo-fecha" name="fecha" required>
                     </div>
                     
                     <div class="input-group">
-                        <label>Hora del evento</label>
-                        <input type="time" name="hora" required>
+                        <label for="campo-hora">Hora del evento</label>
+                        <input type="time" id="campo-hora" name="hora" required>
                     </div>
                 </div>
 
                 <!-- Columna Derecha -->
                 <div class="form-column">
                     <div class="input-group">
-                        <label>Lugar del evento</label>
-                        <input type="text" name="lugar" required>
+                        <label for="campo-lugar">Lugar del evento</label>
+                        <input type="text" id="campo-lugar" name="lugar" required>
                     </div>
                     
                     <div class="input-group">
-                    <label>Cantidad de personas</label>
-                    <input type="number" name="personas" min="10" required readonly>
+                    <label for="campo-personas">Cantidad de personas</label>
+                    <input type="number" id="campo-personas" name="personas" min="10" required readonly>
                     </div>
                     
                   <div class="input-group">
-                <label>Cantidad de tacos</label>
-                <select class="tacos-select" name="tacos" required></select>
+                <label for="campo-tacos">Cantidad de tacos</label>
+                <select class="tacos-select" id="campo-tacos" name="tacos" required></select>
                 </div>
                 </div>
             </div>
@@ -959,7 +1028,7 @@
                 <div class="guisos-grid">
                     <!-- Repetir este bloque por cada guiso -->
                     <div class="guiso-option">
-                        <select class="guiso-select" required>
+                        <select class="guiso-select" aria-label="Guiso 1" required>
                             <option value="">Seleccionar guiso</option>
                              <option>Chicharrón prensado</option>
                             <option>Frijoles con queso y longaniza</option>
@@ -995,7 +1064,7 @@
                         </select>
                     </div>
                      <div class="guiso-option">
-                    <select class="guiso-select" required>
+                    <select class="guiso-select" aria-label="Guiso 2" required>
                         <option value="">Seleccionar guiso</option>
                         <option>Chicharrón prensado</option>
                         <option>Frijoles con queso y longaniza</option>
@@ -1029,7 +1098,7 @@
                     </select>
                 </div>
                                  <div class="guiso-option">
-                    <select class="guiso-select" required>
+                    <select class="guiso-select" aria-label="Guiso 3" required>
                         <option value="">Seleccionar guiso</option>
                         <option>Chicharrón prensado</option>
                         <option>Frijoles con queso y longaniza</option>
@@ -1063,7 +1132,7 @@
                     </select>
                 </div>
                                  <div class="guiso-option">
-                    <select class="guiso-select" required>
+                    <select class="guiso-select" aria-label="Guiso 4" required>
                         <option value="">Seleccionar guiso</option>
                         <option>Chicharrón prensado</option>
                         <option>Frijoles con queso y longaniza</option>
@@ -1097,7 +1166,7 @@
                     </select>
                 </div>   
                      <div class="guiso-option">
-                    <select class="guiso-select" required>
+                    <select class="guiso-select" aria-label="Guiso 5" required>
                         <option value="">Seleccionar guiso</option>
                         <option>Chicharrón prensado</option>
                         <option>Frijoles con queso y longaniza</option>
@@ -1131,7 +1200,7 @@
                     </select>
                 </div>
                     <div class="guiso-option">
-                        <select class="guiso-select" required>
+                        <select class="guiso-select" aria-label="Guiso 6" required>
                             <option value="">Seleccionar guiso</option>
                              <option>Chicharrón prensado</option>
                             <option>Frijoles con queso y longaniza</option>
@@ -1204,12 +1273,9 @@ document.querySelectorAll('.cta-button.small').forEach(button => {
             tipo: tipoPaquete
         };
         
-        // Mostrar formulario
-        const formularioOverlay = document.getElementById('formOverlay');
-        if (formularioOverlay) {
-            formularioOverlay.style.display = 'block';
-        }
-        
+        // Mostrar formulario limpio (sin los datos del paquete anterior)
+        abrirFormulario(e.currentTarget);
+
         // No permitir fechas pasadas (se actualiza cada vez que se abre el formulario)
         const fechaInput = document.querySelector('input[name="fecha"]');
         if (fechaInput) {
@@ -1428,25 +1494,76 @@ if (solicitudEvento) {
         
         const enlace = `https://wa.me/529992787091?text=${encodeURIComponent(mensaje)}`;
         window.open(enlace, '_blank');
-        
-        const formOverlay = document.getElementById('formOverlay');
-        if (formOverlay) {
-            formOverlay.style.display = 'none';
-        }
+
+        cerrarFormulario();
     });
 }
 
-// Botón para volver
+// Abrir y cerrar el formulario de paquetes
+let botonQueAbrioFormulario = null;
+
+function abrirFormulario(boton) {
+    const overlay = document.getElementById('formOverlay');
+    const formulario = document.getElementById('solicitudEvento');
+    if (!overlay) return;
+
+    // Limpiar los datos que haya dejado otro paquete
+    if (formulario) {
+        formulario.reset();
+    }
+
+    botonQueAbrioFormulario = boton || null;
+    overlay.style.display = 'block';
+    document.body.classList.add('sin-scroll');
+
+    // Empezar desde arriba y mover el foco a la ventana del formulario
+    // (no al primer campo, para no abrir el teclado del celular de golpe)
+    const ventana = overlay.querySelector('.formulario-evento');
+    if (ventana) {
+        ventana.scrollTop = 0;
+        ventana.focus();
+    }
+}
+
+function cerrarFormulario() {
+    const overlay = document.getElementById('formOverlay');
+    if (!overlay || overlay.style.display !== 'block') return;
+
+    overlay.style.display = 'none';
+    document.body.classList.remove('sin-scroll');
+
+    // Regresar el foco al botón "Solicitar paquete" que lo abrió
+    if (botonQueAbrioFormulario) {
+        botonQueAbrioFormulario.focus();
+        botonQueAbrioFormulario = null;
+    }
+}
+
+// Cerrar con "← Volver"
 const volverLink = document.querySelector('.volver-link');
 if (volverLink) {
     volverLink.addEventListener('click', function(e) {
         e.preventDefault();
-        const formOverlay = document.getElementById('formOverlay');
-        if (formOverlay) {
-            formOverlay.style.display = 'none';
+        cerrarFormulario();
+    });
+}
+
+// Cerrar al tocar fuera del formulario (en el fondo oscuro)
+const fondoFormulario = document.getElementById('formOverlay');
+if (fondoFormulario) {
+    fondoFormulario.addEventListener('click', function(e) {
+        if (e.target === fondoFormulario) {
+            cerrarFormulario();
         }
     });
 }
+
+// Cerrar con la tecla Esc
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        cerrarFormulario();
+    }
+});
 
 // Inicializar al cargar la página
 window.addEventListener('DOMContentLoaded', function() {
@@ -1471,8 +1588,8 @@ window.addEventListener('DOMContentLoaded', function() {
                 <div class="footer-logo">LA CANASTA YUCATECA</div>
                 <p class="footer-text">Los auténticos tacos de canasta con sabor yucateco desde 2022</p>
                 <div class="footer-contacto">
-                    <p><i class="fas fa-phone"></i> (999) 278 7091</p>
-                    <p><i class="fas fa-envelope"></i> cielmchacong97@gmail.com</p>
+                    <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+529992787091">(999) 278 7091</a></p>
+                    <p><i class="fab fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/529992787091" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a></p>
                 </div>
             </div>
 
@@ -1502,89 +1619,70 @@ window.addEventListener('DOMContentLoaded', function() {
                <div class="footer-social">
     <a href="https://www.facebook.com/people/Tacos-de-canasta-La-canasta-Yucateca/100085831440625/?rdid=UbV5nYDjOAEP7qJB&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17iVfUzuz7%2F" 
        target="_blank" 
-       rel="noopener noreferrer">
-        <i class="fab fa-facebook-f"></i>
+       rel="noopener noreferrer"
+       aria-label="Facebook de La Canasta Yucateca">
+        <i class="fab fa-facebook-f" aria-hidden="true"></i>
     </a>
     <a href="https://www.instagram.com/lacanastayucateca?utm_source=qr&igsh=bXQyaXd2NzY4ZXBx" 
        target="_blank" 
-       rel="noopener noreferrer">
-        <i class="fab fa-instagram"></i>
+       rel="noopener noreferrer"
+       aria-label="Instagram de La Canasta Yucateca">
+        <i class="fab fa-instagram" aria-hidden="true"></i>
     </a>
-    <a href="https://wa.me/529992787091?text="><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/529992787091" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Escríbenos por WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
 </div>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2025 La Canasta Yucateca. Todos los derechos reservados</p>
-            <div class="legal-links">
-                <a href="#">Términos de servicio</a>
-                <a href="#">Política de privacidad</a>
-            </div>
+            <p>&copy; <span id="anio-actual">2025</span> La Canasta Yucateca. Todos los derechos reservados</p>
         </div>
     </div>
-  <div class="footer-col">
-    <div class="desarrollo-linea">
-        <h4 class="desarrolador">Desarrollo</h4>
-        <div class="info-desarrollador">
-            <span>Victor de Jesús Zurita Aguilar</span>
-            <span class="separador">•</span>
-            <span>victorza2599@gmail.com</span>
-            <span class="separador">•</span>
-            <span>917-106-0078</span>
-        </div>
-    </div>
-</div>
 </footer>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const navLinks = document.querySelectorAll('a[href^="#"]');
-    const mainNav = document.querySelector('.main-nav');
-    const navHeight = mainNav ? mainNav.offsetHeight : 80;
-    
-    // Prevenir cualquier comportamiento predeterminado de desplazamiento
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); 
-            
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (!targetElement) return;
-            
-            // Desactivar temporalmente cualquier transición en la página
-            document.body.style.overflow = 'hidden';
-            
-            // Calcular posición con compensación
-            const elementTop = targetElement.getBoundingClientRect().top;
-            const offsetTop = elementTop + window.pageYOffset - navHeight - 10; // 10px extra de margen
-            
-            // Hacer el scroll de manera forzada
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'auto' // Usar 'auto' en lugar de 'smooth' para evitar interrupciones
-            });
-            
-            // Pequeño retraso y luego restaurar overflow
-            setTimeout(() => {
-                document.body.style.overflow = '';
-                
-                // Doble verificación de la posición
-                const newElementTop = targetElement.getBoundingClientRect().top;
-                if (Math.abs(newElementTop - navHeight) > 5) {
-                    window.scrollTo({
-                        top: window.pageYOffset + newElementTop - navHeight - 10,
-                        behavior: 'auto'
-                    });
-                }
-            }, 50);
-            
-            history.pushState(null, null, targetId);
-        });
+// Menú desplegable en celular (botón ☰)
+const navPrincipal = document.querySelector('.main-nav');
+const botonMenu = document.querySelector('.menu-toggle');
+if (navPrincipal && botonMenu) {
+    const iconoMenu = botonMenu.querySelector('i');
+
+    const cambiarMenu = (abrir) => {
+        navPrincipal.classList.toggle('menu-abierto', abrir);
+        botonMenu.setAttribute('aria-expanded', abrir);
+        botonMenu.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+        if (iconoMenu) {
+            iconoMenu.className = abrir ? 'fas fa-times' : 'fas fa-bars';
+        }
+    };
+
+    botonMenu.addEventListener('click', () => {
+        cambiarMenu(!navPrincipal.classList.contains('menu-abierto'));
     });
-});
+
+    // Cerrar al elegir una sección o una red social
+    navPrincipal.querySelectorAll('.nav-right a').forEach(enlace => {
+        enlace.addEventListener('click', () => cambiarMenu(false));
+    });
+
+    // Cerrar con la tecla Esc
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navPrincipal.classList.contains('menu-abierto')) {
+            cambiarMenu(false);
+            botonMenu.focus();
+        }
+    });
+}
+
+// Año actual en el copyright del footer
+const anioActual = document.getElementById('anio-actual');
+if (anioActual) {
+    anioActual.textContent = new Date().getFullYear();
+}
 </script>
 </body>
 </html>

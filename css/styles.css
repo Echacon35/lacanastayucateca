@@ -5,12 +5,29 @@
     box-sizing: border-box;
 }
 
+/* Desplazamiento suave al usar los enlaces del menú */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Sin animación para quien la desactivó en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 body {
     font-family: Arial, sans-serif;
     line-height: 1.4;
     color: #000000;
     background: #ffffff;
     padding-top: 80px;
+}
+
+/* La página de atrás no se mueve mientras el formulario está abierto */
+body.sin-scroll {
+    overflow: hidden;
 }
 
 .main-nav {
@@ -54,7 +71,7 @@ body {
 .logo-link:hover {
     transform: none !important;
     opacity: 1 !important;
-    cursor: default;
+    cursor: pointer;
 }
 .nav-right {
     display: flex;
@@ -76,7 +93,7 @@ body {
 }
 
 .nav-links a:hover {
-    color: #ffb9b8;
+    color: #b23a48;
 }
 
 .social-icons {
@@ -91,7 +108,7 @@ body {
 }
 
 .social-icons a:hover {
-    color: #ffb9b8;
+    color: #b23a48;
 }
 
 .container {
@@ -105,7 +122,7 @@ body {
     font-size: 28px;
     margin-bottom: 40px;
     text-transform: uppercase;
-    color: #ffb9b8;
+    color: #b23a48;
 }
 
 .hero-section {
@@ -133,6 +150,15 @@ body {
     border: 1px solid #ffb9b8;
     border-radius: 10px;
      pointer-events: auto;
+}
+
+/* En pantallas táctiles el mapa de fondo no recibe gestos, para que
+   el dedo desplace la página y no el mapa. Para ver el mapa completo
+   están el botón "Ubicación" y el enlace "Ver mapa completo". */
+@media (pointer: coarse) {
+    .map-iframe {
+        pointer-events: none;
+    }
 }
 
 .hero-content {
@@ -198,7 +224,7 @@ body {
     padding: 12px 30px;
     border: 2px solid #ffb9b8;
     background-color: #ffb9b8;
-    color: #ffffff;
+    color: #4a1f1f;
     border-radius: 25px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -213,13 +239,14 @@ body {
 
 .cta-button.outline {
     background: transparent;
-    color: #ffb9b8;
+    color: #b23a48;
+    border-color: #b23a48;
 }
 
 .cta-button:hover {
     background: #ff9d9b;
     border-color: #ff9d9b;
-    color: #ffffff;
+    color: #4a1f1f;
     text-decoration: none;
 }
 
@@ -280,10 +307,19 @@ body {
     align-items: center;
     padding: 15px;
     border-bottom: 2px dashed #ffe0e0;
+    /* Quitar el estilo propio de <button> para que se vea igual que antes */
+    width: 100%;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
 }
 
 .combo-price {
-    color: #ff5a5f;
+    color: #b23a48;
     font-weight: 700;
     font-size: 1.4rem;
     white-space: nowrap;
@@ -306,15 +342,6 @@ body {
     color: #666;
     line-height: 1.6;
     font-size: 0.95em;
-}
-
-.schedule::before, .location::before {
-    content: '';
-    display: block;
-    width: 30px;
-    height: 2px;
-    background: #ffb9b8;
-    margin-bottom: 15px;
 }
 
 .promo-image {
@@ -361,7 +388,7 @@ body {
     bottom: -25px;
     left: 0;
     font-size: 0.8em;
-    color: #ff5a5f;
+    color: #b23a48;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -371,8 +398,15 @@ body {
     transform: translateX(5px);
 }
 
-.combo-option:hover::after {
+.combo-option:hover::after,
+.combo-option:focus-visible::after {
     opacity: 1;
+}
+
+/* Contorno visible al navegar con teclado */
+.combo-option:focus-visible {
+    outline: 2px solid #b23a48;
+    outline-offset: 2px;
 }
 
 .menu-eventos {
@@ -423,16 +457,61 @@ body {
     border-radius: 10px;
 }
 
+/* Botón de menú (☰): oculto en pantallas grandes */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: #000000;
+    cursor: pointer;
+    padding: 8px 12px;
+    line-height: 1;
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid #b23a48;
+    outline-offset: 2px;
+}
+
 @media (max-width: 768px) {
     .main-nav {
         padding: 15px 20px;
     }
-    
-    .nav-right {
-        flex-direction: column;
-        gap: 20px;
+
+    .menu-toggle {
+        display: block;
     }
-    
+
+    /* El menú se despliega debajo de la barra al tocar ☰ */
+    .nav-right {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        background: #ffffff;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-nav.menu-abierto .nav-right {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 1.1rem;
+    }
+
     .promo-container,
     .columnas-guisos,
     .columnas-vegetarianas {
@@ -502,7 +581,7 @@ body {
 
 .badge {
     background: linear-gradient(to right, #ffb9b8, #ff9d9b);
-    color: white;
+    color: #4a1f1f;
     padding: 6px 18px;
     border-radius: 20px;
     font-size: 0.85em;
@@ -528,7 +607,7 @@ body {
 }
 
 .precio {
-    color: #ffb9b8;
+    color: #b23a48;
     font-weight: 800;
     font-size: 1.4rem;
     position: relative;
@@ -617,6 +696,16 @@ body {
     color: #ddd;
 }
 
+.footer-contacto a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-contacto a:hover {
+    color: #ffb9b8;
+}
+
 .footer-title {
     font-size: 1.2rem;
     margin-bottom: 25px;
@@ -670,32 +759,14 @@ body {
     color: #aaa;
 }
 
-.legal-links {
-    display: flex;
-    gap: 25px;
-}
-
-.legal-links a {
-    color: #ccc;
-    transition: color 0.3s ease;
-}
-
-.legal-links a:hover {
-    color: #ffb9b8;
-}
-
 @media (max-width: 768px) {
     .footer-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .footer-bottom {
         flex-direction: column;
         text-align: center;
-    }
-    
-    .legal-links {
-        justify-content: center;
     }
 }
 
@@ -709,7 +780,7 @@ body {
     z-index: 2; 
 }
 #promociones, #eventos, #paquetes, #paquetes-servicio {
-    scroll-margin-top: 80px; /* Altura de tu barra de navegación */
+    scroll-margin-top: 90px; /* Altura de la barra de navegación (80px) + 10px de margen */
     position: relative;
 }
 /* Galería */
@@ -797,7 +868,7 @@ body {
 }
 
 .form-header h2 {
-    color: #ffb9b8;
+    color: #b23a48;
     text-align: center;
     margin: 1.5rem 0;
 }
@@ -906,6 +977,12 @@ input[type="number"][readonly] {
     padding: 1.5rem;
     max-height: 90vh;
     overflow-y: auto;
+    overscroll-behavior: contain; /* El scroll no pasa a la página de atrás */
+}
+
+/* El formulario recibe el foco al abrirse; no mostrar contorno por eso */
+.formulario-evento:focus {
+    outline: none;
 }
 
 .form-grid {
@@ -998,7 +1075,7 @@ input[type="number"][readonly] {
     border-radius: 8px;
     background: white;
     appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb9b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b23a48' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
     background-repeat: no-repeat;
     background-position: right 1rem center;
     background-size: 1em;
@@ -1014,62 +1091,4 @@ input[type="number"][readonly] {
 
 .input-group[readonly] {
     opacity: 0.7;
-}
-
-/* Estilos específicos para la línea de desarrollo */
-.desarrollo-linea {
-    display: flex;
-    align-items: baseline;
-    gap: 15px;
-    margin-bottom: 12px;
-}
-
-.info-desarrollador {
-    font-size: 0.85em;
-    color: #888;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.separador {
-    color: #666;
-    font-weight: 300;
-    font-size: 0.9em;
-}
-
-/* Mantener estilos originales para los links legales */
-.legal-links {
-    margin-top: 15px;
-    font-size: 0.9em;
-}
-
-@media (max-width: 768px) {
-    .desarrollo-linea {
-        flex-direction: column;
-        gap: 5px;
-    }
-    
-    .info-desarrollador {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 3px;
-    }
-    
-    .separador {
-        display: none;
-    }
-    
-    .info-desarrollador span:not(:first-child)::before {
-        content: "| ";
-        color: #666;
-        margin-right: 5px;
-    }
-}
-
-.desarroador {
-    font-size: 1.2rem;
-    margin-bottom: 25px;
-    padding-bottom: 10px;
 }

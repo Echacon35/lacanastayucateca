@@ -30,19 +30,19 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 - [x] **Icono roto en el botón "Ubicación"** — el CSS usa `'Font Awesome 5 Free'` pero se carga Font Awesome 6 (`styles.css` ~L241). Cambiar a `'Font Awesome 6 Free'`.
 - [x] **`data-tacos-4` no se lee como se espera** — `dataset.tacos4` es `undefined` porque un guion seguido de número no se convierte a camelCase. Funciona por casualidad gracias al cálculo de respaldo. Renombrar a `data-tacos4` o leer `dataset['tacos-4']`.
 - [x] **Listeners acumulados** — cada clic en "Solicitar paquete" agrega otro `change` al selector de tacos (~L1228). Registrar el listener una sola vez.
-- [ ] **Script de scroll frágil** — bloquea `overflow` del body y corrige la posición con `setTimeout`. Reemplazar por `html { scroll-behavior: smooth; }` (ya existe `scroll-margin-top`).
-- [ ] **Menú desbordado en celular** — la barra mide 80px fijos, pero en pantallas pequeñas su contenido se apila y no cabe.
-- [ ] **El mapa atrapa el scroll en celular** — el iframe del fondo del hero recibe los gestos táctiles.
-- [ ] **Modal del formulario** — no se cierra con Esc, la página de atrás sigue haciendo scroll y no se limpian los datos del paquete anterior.
-- [ ] **Año del copyright fijo** — el año del copyright está escrito como "2025"; calcularlo con JavaScript.
+- [x] **Script de scroll frágil** — reemplazado por `scroll-behavior: smooth` y `scroll-margin-top` en CSS.
+- [x] **Menú desbordado en celular** — en celular el menú se abre con un botón ☰ y se despliega debajo de la barra.
+- [x] **El mapa atrapa el scroll en celular** — en pantallas táctiles el mapa de fondo ya no recibe gestos.
+- [x] **Modal del formulario** — se cierra con Esc, tocando fuera o con "← Volver"; la página de atrás no se mueve y el formulario se limpia al abrir otro paquete.
+- [x] **Año del copyright fijo** — el año del copyright está escrito como "2025"; calcularlo con JavaScript.
 
 ## 🟡 Accesibilidad
 
-- [ ] **Contraste bajo** — rosa `#ffb9b8` con texto blanco y precios rosas sobre blanco (≈1.7:1; mínimo recomendado 4.5:1). Oscurecer el tono.
-- [ ] **Iconos de redes sin `aria-label`** — en el menú y en el footer.
-- [ ] **Promociones no accesibles con teclado** — son `div` con `onclick`; cambiarlas a `<button>`.
-- [ ] **Etiquetas del formulario sin vincular** — agregar `for`/`id` a cada `label` e `input`.
-- [ ] **Logo con `href="javascript:void(0)"`** (~L14) — cambiar a `href="#"`.
+- [x] **Contraste bajo** — opción A: botones rosa pastel con letra `#4a1f1f` (8.6:1) y textos rosas en `#b23a48` (5.9:1).
+- [x] **Iconos de redes sin `aria-label`** — en el menú y en el footer.
+- [x] **Promociones no accesibles con teclado** — son `div` con `onclick`; cambiarlas a `<button>`.
+- [x] **Etiquetas del formulario sin vincular** — agregar `for`/`id` a cada `label` e `input`.
+- [x] **Logo con `href="javascript:void(0)"`** — ahora enlaza a `#inicio`.
 
 ## 🔵 Ortografía y textos
 
@@ -54,19 +54,19 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 - [x] Agregar "¡" en "¡Conoce nuestras promociones!" y "¡Elige un paquete para tu evento!"
 - [x] Coma suelta en la lista de lo que incluyen los paquetes: "Cebolla con limón, , Salsa…" (~L198)
 - [x] Frase de bienvenida sin punto: "…de Yucatán. Tenemos…" (~L65)
-- [ ] Badges de paquetes repetidos sin orden (p. ej. el de 60 personas dice "Pa' que pruebes", igual que el de 10)
+- [x] Badges de paquetes repetidos sin orden — ahora van en orden por tamaño y el mismo tamaño lleva la misma etiqueta en ambas secciones.
 
 ## 🟣 Privacidad
 
-- [ ] **Datos personales expuestos** — correo personal del dueño (~L1410) y nombre, correo y teléfono del desarrollador (~L1465) en texto plano. Sustituir por un enlace a WhatsApp o un correo del negocio.
-- [ ] **Enlaces legales vacíos** — "Términos de servicio" y "Política de privacidad" apuntan a `#` (~L1456). Crear las páginas o quitar los enlaces.
+- [x] **Datos personales expuestos** — el footer muestra solo teléfono y WhatsApp; se quitaron el correo del dueño y el correo y teléfono del desarrollador (también se quitó el crédito del desarrollador).
+- [x] **Enlaces legales vacíos** — se quitaron los enlaces.
 
 ## ⚙️ Mantenimiento y rendimiento
 
 - [ ] **HTML duplicado** — las 18 tarjetas de paquetes y las 6 listas de ~30 guisos están escritas a mano (≈70 KB). Generarlas con JavaScript desde un solo arreglo de datos.
 - [ ] **CSS repetido** — `.cta-button`, `.formulario-evento`, `.guiso-select` y `.map-iframe` se definen 2 o 3 veces con valores distintos. Unificar.
 - [ ] **CSS sin usar** — `.promo-image`, `.radio-group`, `.radio-option`, `.promo-container`, `.guisos-grid[data-columnas]`.
-- [ ] **Clase con errata** — `.desarroador` en CSS (~L1071) no coincide con `desarrolador` en HTML; el estilo nunca se aplica. Corregir ambas a `desarrollador`.
+- [x] **Clase con errata** — `.desarroador` en CSS (~L1071) no coincide con `desarrolador` en HTML; el estilo nunca se aplica. Corregir ambas a `desarrollador`.
 - [ ] **JavaScript en medio del HTML** — mover los dos bloques `<script>` a `js/main.js`.
 - [ ] **Imágenes pesadas** — p. ej. `gallery4.jpg` 225 KB. Convertir a WebP/AVIF, agregar `loading="lazy"`, `width` y `height`.
 - [ ] **Imágenes sin usar** — `img/img1.jpg` y `img/IMG-20230419-WA0026_...avif`.
@@ -74,8 +74,8 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## 🌐 SEO y presentación
 
-- [ ] Agregar `<meta name="description">`.
-- [ ] Agregar etiquetas Open Graph (vista previa al compartir en WhatsApp/Facebook).
-- [ ] Agregar favicon.
-- [ ] Agregar datos estructurados `LocalBusiness` (JSON-LD) para búsquedas locales en Mérida.
-- [ ] Agregar en el menú enlaces a "Charolas" y "Paquetes con servicio".
+- [x] Agregar `<meta name="description">`.
+- [x] Agregar etiquetas Open Graph (vista previa al compartir en WhatsApp/Facebook).
+- [x] Agregar favicon.
+- [x] Agregar datos estructurados `LocalBusiness` (JSON-LD) para búsquedas locales en Mérida.
+- [x] Agregar en el menú enlaces a "Charolas" y "Paquetes con servicio".
