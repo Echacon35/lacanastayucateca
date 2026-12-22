@@ -63,14 +63,14 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## ⚙️ Mantenimiento y rendimiento
 
-- [ ] **HTML duplicado** — las 18 tarjetas de paquetes y las 6 listas de ~30 guisos están escritas a mano (≈70 KB). Generarlas con JavaScript desde un solo arreglo de datos.
-- [ ] **CSS repetido** — `.cta-button`, `.formulario-evento`, `.guiso-select` y `.map-iframe` se definen 2 o 3 veces con valores distintos. Unificar.
-- [ ] **CSS sin usar** — `.promo-image`, `.radio-group`, `.radio-option`, `.promo-container`, `.guisos-grid[data-columnas]`.
+- [x] **HTML duplicado** — las tarjetas, el menú y los selectores de guisos se generan desde `js/main.js` (sección DATOS DEL NEGOCIO).
+- [x] **CSS repetido** — `.cta-button`, `.formulario-evento`, `.guiso-select` y `.map-iframe` se definen 2 o 3 veces con valores distintos. Unificar.
+- [x] **CSS sin usar** — `.promo-image`, `.radio-group`, `.radio-option`, `.promo-container`, `.guisos-grid[data-columnas]`.
 - [x] **Clase con errata** — `.desarroador` en CSS (~L1071) no coincide con `desarrolador` en HTML; el estilo nunca se aplica. Corregir ambas a `desarrollador`.
-- [ ] **JavaScript en medio del HTML** — mover los dos bloques `<script>` a `js/main.js`.
-- [ ] **Imágenes pesadas** — p. ej. `gallery4.jpg` 225 KB. Convertir a WebP/AVIF, agregar `loading="lazy"`, `width` y `height`.
-- [ ] **Imágenes sin usar** — `img/img1.jpg` y `img/IMG-20230419-WA0026_...avif`.
-- [ ] **Font Awesome completo (~100 KB) para 6 iconos** — sustituir por SVG en línea.
+- [x] **JavaScript en medio del HTML** — mover los dos bloques `<script>` a `js/main.js`.
+- [x] **Imágenes pesadas** — se comprimieron gallery1, gallery3 y gallery4 (−180 KB) y todas llevan `width`, `height` y `loading="lazy"`. gallery2 e img3 se dejaron igual (no bajaban de tamaño).
+- [x] **Imágenes sin usar** — `img/img1.jpg` y `img/IMG-20230419-WA0026_...avif`.
+- [x] **Font Awesome completo (~100 KB) para 6 iconos** — sustituir por SVG en línea.
 
 ## 🌐 SEO y presentación
 
