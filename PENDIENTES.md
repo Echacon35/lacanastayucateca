@@ -58,8 +58,8 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## 🟣 Privacidad
 
-- [ ] **Datos personales expuestos** — correo personal del dueño (~L1410) y nombre, correo y teléfono del desarrollador (~L1465) en texto plano. Sustituir por un enlace a WhatsApp o un correo del negocio.
-- [ ] **Enlaces legales vacíos** — "Términos de servicio" y "Política de privacidad" apuntan a `#` (~L1456). Crear las páginas o quitar los enlaces.
+- [x] **Datos personales expuestos** — el footer muestra solo teléfono y WhatsApp; se quitaron el correo del dueño y el correo y teléfono del desarrollador (también se quitó el crédito del desarrollador).
+- [x] **Enlaces legales vacíos** — se quitaron los enlaces.
 
 ## ⚙️ Mantenimiento y rendimiento
 
