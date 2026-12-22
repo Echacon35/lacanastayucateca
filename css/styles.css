@@ -93,7 +93,7 @@ body.sin-scroll {
 }
 
 .nav-links a:hover {
-    color: #ffb9b8;
+    color: #b23a48;
 }
 
 .social-icons {
@@ -108,7 +108,7 @@ body.sin-scroll {
 }
 
 .social-icons a:hover {
-    color: #ffb9b8;
+    color: #b23a48;
 }
 
 .container {
@@ -122,7 +122,7 @@ body.sin-scroll {
     font-size: 28px;
     margin-bottom: 40px;
     text-transform: uppercase;
-    color: #ffb9b8;
+    color: #b23a48;
 }
 
 .hero-section {
@@ -224,7 +224,7 @@ body.sin-scroll {
     padding: 12px 30px;
     border: 2px solid #ffb9b8;
     background-color: #ffb9b8;
-    color: #ffffff;
+    color: #4a1f1f;
     border-radius: 25px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -239,13 +239,14 @@ body.sin-scroll {
 
 .cta-button.outline {
     background: transparent;
-    color: #ffb9b8;
+    color: #b23a48;
+    border-color: #b23a48;
 }
 
 .cta-button:hover {
     background: #ff9d9b;
     border-color: #ff9d9b;
-    color: #ffffff;
+    color: #4a1f1f;
     text-decoration: none;
 }
 
@@ -318,7 +319,7 @@ body.sin-scroll {
 }
 
 .combo-price {
-    color: #ff5a5f;
+    color: #b23a48;
     font-weight: 700;
     font-size: 1.4rem;
     white-space: nowrap;
@@ -387,7 +388,7 @@ body.sin-scroll {
     bottom: -25px;
     left: 0;
     font-size: 0.8em;
-    color: #ff5a5f;
+    color: #b23a48;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -404,7 +405,7 @@ body.sin-scroll {
 
 /* Contorno visible al navegar con teclado */
 .combo-option:focus-visible {
-    outline: 2px solid #ff5a5f;
+    outline: 2px solid #b23a48;
     outline-offset: 2px;
 }
 
@@ -469,7 +470,7 @@ body.sin-scroll {
 }
 
 .menu-toggle:focus-visible {
-    outline: 2px solid #ff5a5f;
+    outline: 2px solid #b23a48;
     outline-offset: 2px;
 }
 
@@ -580,7 +581,7 @@ body.sin-scroll {
 
 .badge {
     background: linear-gradient(to right, #ffb9b8, #ff9d9b);
-    color: white;
+    color: #4a1f1f;
     padding: 6px 18px;
     border-radius: 20px;
     font-size: 0.85em;
@@ -606,7 +607,7 @@ body.sin-scroll {
 }
 
 .precio {
-    color: #ffb9b8;
+    color: #b23a48;
     font-weight: 800;
     font-size: 1.4rem;
     position: relative;
@@ -875,7 +876,7 @@ body.sin-scroll {
 }
 
 .form-header h2 {
-    color: #ffb9b8;
+    color: #b23a48;
     text-align: center;
     margin: 1.5rem 0;
 }
@@ -1082,7 +1083,7 @@ input[type="number"][readonly] {
     border-radius: 8px;
     background: white;
     appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb9b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b23a48' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
     background-repeat: no-repeat;
     background-position: right 1rem center;
     background-size: 1em;

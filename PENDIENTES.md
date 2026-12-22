@@ -38,7 +38,7 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 
 ## 🟡 Accesibilidad
 
-- [ ] **Contraste bajo** — rosa `#ffb9b8` con texto blanco y precios rosas sobre blanco (≈1.7:1; mínimo recomendado 4.5:1). Oscurecer el tono.
+- [x] **Contraste bajo** — opción A: botones rosa pastel con letra `#4a1f1f` (8.6:1) y textos rosas en `#b23a48` (5.9:1).
 - [x] **Iconos de redes sin `aria-label`** — en el menú y en el footer.
 - [x] **Promociones no accesibles con teclado** — son `div` con `onclick`; cambiarlas a `<button>`.
 - [x] **Etiquetas del formulario sin vincular** — agregar `for`/`id` a cada `label` e `input`.
@@ -54,7 +54,7 @@ Marca cada punto con `[x]` cuando quede aplicado. Los números de línea son apr
 - [x] Agregar "¡" en "¡Conoce nuestras promociones!" y "¡Elige un paquete para tu evento!"
 - [x] Coma suelta en la lista de lo que incluyen los paquetes: "Cebolla con limón, , Salsa…" (~L198)
 - [x] Frase de bienvenida sin punto: "…de Yucatán. Tenemos…" (~L65)
-- [ ] Badges de paquetes repetidos sin orden (p. ej. el de 60 personas dice "Pa' que pruebes", igual que el de 10)
+- [x] Badges de paquetes repetidos sin orden — ahora van en orden por tamaño y el mismo tamaño lleva la misma etiqueta en ambas secciones.
 
 ## 🟣 Privacidad
 
